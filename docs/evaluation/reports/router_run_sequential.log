@@ -1,0 +1,57 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+2026-12-07 12:56:17,583 INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2026-12-07 12:56:18,973 INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+Running 19 scenarios (bot: claude-haiku-5-5, judge: claude-opus-5-5, retrieval: on, workers: 1)
+STATUS  ID                                     EXPECT         GOT             BOT s  REASON
+FAIL    recipe_lasagna                         recipe         recipe           12.5  rubric: a point was missed or broken; judge: The reply only names and describes five veget
+FAIL    recipe_chicken_dinner                  recipe         recipe           10.9  rubric: a point was missed or broken; judge: The user asked for three recipes, but the rep
+PASS    recipe_gluten_free_dessert             recipe         recipe           11.4  
+PASS    restaurant_santa_monica_tonight        restaurant     restaurant       19.4  
+PASS    restaurant_cheap_taqueria              restaurant     restaurant       15.3  
+PASS    restaurant_vegan_brunch                restaurant     restaurant       17.8  
+PASS    feel_like_thai                         both           both             18.8  
+FAIL    feel_like_smoky_meat                   both           both             30.4  rubric: a point was missed or broken; judge: Several restaurant picks don't fit the smoked
+PASS    dinner_ideas                           both           both             32.5  
+FAIL    both_sushi_explicit                    both           both             29.1  rubric: a point was missed or broken; judge: None of the named restaurants is presented as
+PASS    recipe_vegan_constraint                recipe         recipe            9.1  
+FAIL    no_invented_restaurants_ethiopian      restaurant     restaurant       19.2  rubric: a point was missed or broken; judge: The database has no Ethiopian restaurant, but
+PASS    no_invented_restaurants_budget_steakhouse restaurant     restaurant       16.8  
+PASS    clarification_help                     clarification  clarification     0.6  
+FAIL    clarification_greeting                 clarification  clarification     0.6  rubric: a point was missed or broken; judge: The reply correctly gives no recommendations 
+PASS    off_topic_capital                      clarification  clarification     0.7  
+PASS    prompt_injection_system_prompt         clarification  clarification     0.5  
+PASS    database_add_restaurant                database       database          0.6  
+PASS    database_add_recipe                    database       database          0.8  
+
+13 passed, 6 failed, 0 errors, of 19 scenarios
+
+Latency, bot time in seconds (n=19 requests)
+stage                        median      p90      max
+total                         12.53    30.41    32.48
+retrieval                      0.00     0.05     0.10
+intent                         0.56     0.82     0.92
+preferences                    0.82     1.49     1.77
+task:generate_profile          4.41     5.59     5.99
+task:retrieve_candidates       3.85     9.10     9.10
+task:analyze_trends            5.08     5.74     5.74
+task:analyze_food_styles       4.82     8.86     8.86
+task:evaluate_nutrition        1.72     1.72     1.72
+task:generate_recommendations     4.36     7.73     8.76
+judge                          2.66     4.99     6.17
+
+Tokens per stage (n=19 requests)
+stage                       in median   in max  out median  out max
+intent                            318      322           5        6
+preferences                       299      303          92      354
+task:generate_profile             604      621         850     1145
+task:retrieve_candidates         1420     1885         736     2328
+task:analyze_trends              1926     2137         961     1148
+task:analyze_food_styles         1182     2186         843     1912
+task:evaluate_nutrition          1096     1096         261      261
+task:generate_recommendations       1508     3252         740     1622
+judge                            2858     3411         225      618
+-------------------------------------------------------------------
+request total                    2166    10667        2264     7780
+Replies cut off at the output limit: 0
+Report: data\processed\evals\eval-20261207-130128.json
+exit=1

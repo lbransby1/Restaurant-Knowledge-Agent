@@ -7,7 +7,7 @@ import logging
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, Optional
 
-from ..agents import run_recommendation_workflow
+from ..agents import route_for_intent, run_recommendation_workflow
 from ..llm import ChatLLM
 from .intent import classify_intent
 from .preferences import extract_preferences
@@ -80,7 +80,9 @@ def make_recommender(llm: ChatLLM, search: Optional[Callable[[str, Dict[str, Any
         if search is not None:
             # The workflow asks for candidates once it has a profile. The search uses the request, not the profile.
             retrieve = lambda _profile: search(message, preferences)  # noqa: E731
-        result = run_recommendation_workflow(llm, user_data, retrieve=retrieve)
+        result = run_recommendation_workflow(
+            llm, user_data, retrieve=retrieve, route=route_for_intent(intent), preferences=preferences
+        )
         return result.recommendations
 
     return recommend

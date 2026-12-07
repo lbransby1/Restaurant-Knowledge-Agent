@@ -1,6 +1,6 @@
 # Culinary Knowledge Base
 
-**Version 0.3.0.** See [Version 0.3.0](#version-030) for what changed and the measured numbers.
+**Version 0.4.0.** See [Version 0.4.0](#version-040) for what changed and the measured numbers.
 
 A restaurant and food knowledge base built in stages, following the IBM "Agentic AI and RAG" course. The project
 turns free-text restaurant descriptions and food images into structured JSON, indexes them as vectors, and
@@ -17,6 +17,36 @@ vision work. The embedding and retrieval steps run locally.
 | Fuse | Module 2, lab 3 | Text and image results ranked together, with weighted scores | `search`, and the notebook |
 | Agents | Module 3, lab 1 | Six specialized agents and six tasks that turn a user's history into recommendations | `recommend`, Python `run_recommendation_workflow`, and the notebook |
 | Chat | Module 3, lab 3 | Gradio chat app: intent, preferences, recommendations, and adding restaurants | `chat`, and the notebook |
+
+## Version 0.4.0
+
+**Status:** the router and parallel agents are in. The median bot time is 12.5 s, and the eval passes 13 of 19 scenarios.
+Full metrics are in [docs/evaluation/v0.4.0-metrics.md](docs/evaluation/v0.4.0-metrics.md).
+
+### What changed in 0.4.0
+
+- **Router.** The intent picks the agents, with no extra model call. Recipe requests run the profile and the report only,
+  and never query the index. Restaurant requests add retrieval and the food-style analysis. Both adds the trend analysis.
+  Nutrition runs when the user has dietary restrictions. See `src/culinary_kb/agents/router.py`.
+- **Parallel agents.** A task starts as soon as the tasks it reads have finished, so the independent analyses run together.
+- **Scoped report.** The final recommendation only covers the route's scope.
+- **Intent prompt.** "I feel like Thai food" is now a "both" example, which fixes the misroute.
+
+### Headline numbers (sequential, 19 scenarios)
+
+| | 0.3.0 | 0.4.0 |
+|---|---|---|
+| Passed | 8 / 19 | 13 / 19 |
+| Bot time median | 30.4 s | 12.5 s |
+| Bot time p90 | 47.6 s | 30.4 s |
+| Input tokens median (request) | 8,063 | 2,166 |
+| Output tokens median (request) | 5,268 | 2,264 |
+
+### Still open
+
+- Recipe answers have no ingredients or steps, and "three recipes" can come back as five.
+- Restaurant fit: the judge fails the smoked-meat and sushi requests.
+- The greeting reply doesn't greet the user.
 
 ## Version 0.3.0
 
@@ -244,7 +274,7 @@ such as `Seafood` or `Mexican`. `search_images_like` finds recipe images that lo
 
 ### Recommendation agents
 
-The `agents` package implements the lab 3 design as a working pipeline. Six agents run in order, each with its own
+The `agents` package implements the lab 3 design as a working pipeline. Six agents are defined, and the router runs only those a request needs. Each has its own
 system prompt (role, goal and backstory) and task:
 
 1. **User Profile Generator** reads the user's visit history and posts, and writes a profile.
@@ -296,7 +326,7 @@ print(result.recommendations)
 `analyze_trends`, `analyze_food_styles`, `evaluate_nutrition`, `generate_recommendations`). Without `retrieve`, the
 retriever task works from the profile alone, and the other tasks say that no index was queried.
 
-The workflow makes six Claude calls per user, one per task, and they run in order. Each call reads the profile, the
+The workflow makes one Claude call per task it runs. Since 0.4.0, a router decides which tasks run for each request, and independent tasks run in parallel. Each call reads the profile, the
 candidates and the earlier results that task needs.
 
 **Models.** All six tasks run on the light model, `claude-haiku-5-5`, to keep costs down. Change it with
@@ -379,7 +409,7 @@ without network access or API calls. The real models are only exercised by `inde
 - The chatbot ignores earlier messages in the conversation. Each message is handled on its own.
 - Adding a restaurant from the chat saves it to the file, but search won't show it until you run `index`.
 - The Add Recipe tab doesn't save anything yet. Recipes come from the lab 2 data.
-- A recommendation takes about 30 seconds (median, measured sequentially in 0.3.0), because the six agents run one after another.
+- A recommendation takes about 13 seconds (median, measured sequentially in 0.4.0). The router runs only the agents a request needs, and independent agents run in parallel.
 - The chat app only listens on 127.0.0.1, so it's reachable from this computer only.
 - Image search by text isn't implemented. Only image-to-image search is.
 - The `manage` menu and the `Retriever` use the same local embedding models, which need about 700 MB of disk and

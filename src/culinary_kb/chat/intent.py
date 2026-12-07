@@ -21,6 +21,9 @@ Examples:
 "I want dinner ideas" -> both
 "What can you help me with?" -> clarification
 "I want to add a new restaurant" -> database
+"I feel like Thai food tonight" -> both
+"I'm in the mood for sushi" -> both
+"Show me pasta recipes and where to eat pasta" -> both
 
 Respond with ONLY the classification label."""
 

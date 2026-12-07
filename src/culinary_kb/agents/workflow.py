@@ -1,18 +1,24 @@
-"""Runs the six recommendation tasks in order, each through its agent's system prompt.
+"""Runs the recommendation tasks, each through its agent's system prompt, in parallel where the dependencies allow.
 
 The workflow calls Claude through the ``ChatLLM`` interface, so tests can pass a fake model.
 Retrieval is passed in as a function: ``retrieve(profile_text) -> candidates_text``. The
 caller decides how to query the Chroma index (for example with ``retrieval.Retriever``).
 If no function is given, the RAG Retriever task works from the profile alone.
+
+Without a ``route``, all six tasks run, as in the lab design. With a route (see ``router.py``), only the tasks that
+route needs run, and the final report is limited to that route's scope. A task starts as soon as the tasks it reads
+have finished. In the full design, the trend, food style and nutrition analyses run at the same time.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-from typing import Callable, Dict, Optional
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field, replace
+from typing import Callable, Dict, Mapping, Optional, Sequence
 
 from ..llm import ChatLLM
 from .prompts import agent_system_prompt, task_user_message
+from .router import SCOPE_BY_ROUTE, tasks_for
 from .specs import AGENTS, TASKS, TaskSpec
 
 NO_RETRIEVAL = (
@@ -20,12 +26,14 @@ NO_RETRIEVAL = (
     "and don't describe these results as coming from the index.)"
 )
 
+DEFAULT_WORKERS = 4
+
 Retrieve = Callable[[str], str]
 
 
 @dataclass
 class WorkflowResult:
-    """The output of every task, keyed by task key, in the order they ran."""
+    """The output of every task, keyed by task key, in the order they finished."""
 
     outputs: Dict[str, str] = field(default_factory=dict)
 
@@ -48,30 +56,65 @@ def run_task(llm: ChatLLM, task: TaskSpec, context: Dict[str, str], light_llm: O
     return model.chat(agent_system_prompt(agent), task_user_message(task, context))
 
 
+def _plan(route: Optional[str], preferences: Optional[Mapping]) -> tuple[TaskSpec, ...]:
+    """The tasks to run, in the lab's order. The recommendation task reads only the outputs that are in the plan."""
+    if route is None:
+        return TASKS
+    keys = tasks_for(route, preferences)
+    planned = tuple(task for task in TASKS if task.key in keys)
+    trimmed = []
+    for task in planned:
+        if task.key == "generate_recommendations":
+            inputs = tuple(key for key in task.inputs if key in keys) + ("scope",)
+            task = replace(task, inputs=inputs)
+        trimmed.append(task)
+    return tuple(trimmed)
+
+
 def run_recommendation_workflow(
     llm: ChatLLM,
     user_data: str,
     retrieve: Optional[Retrieve] = None,
     light_llm: Optional[ChatLLM] = None,
+    route: Optional[str] = None,
+    preferences: Optional[Mapping] = None,
+    workers: int = DEFAULT_WORKERS,
 ) -> WorkflowResult:
-    """Run the six tasks in order and return every output.
+    """Run the planned tasks and return every output.
 
     1. The User Profile Generator reads ``user_data`` and writes a profile.
     2. ``retrieve`` (if given) gets candidates for that profile. The RAG Retriever then filters them.
-    3. The trend, food style and nutrition agents each read the profile and the candidates.
+    3. The trend, food style and nutrition agents each read the profile and the candidates. They run at the same time.
     4. The Recommendation Expert reads all of the above and writes the final report.
+
+    ``route`` and ``preferences`` choose which tasks run (see ``router.py``). Leave ``route`` as None to run all six.
     """
+    plan = _plan(route, preferences)
+    plan_keys = {task.key for task in plan}
     result = WorkflowResult()
     context: Dict[str, str] = {"user_data": user_data}
+    if route is not None:
+        context["scope"] = SCOPE_BY_ROUTE[route]
 
-    for task in TASKS:
+    def run_one(task: TaskSpec, snapshot: Dict[str, str]) -> str:
         if task.key == "retrieve_candidates":
             # Fetch candidates just before the RAG Retriever runs, using the profile from step 1.
-            profile = result.outputs["generate_profile"]
-            context["candidates"] = retrieve(profile) if retrieve else NO_RETRIEVAL
+            profile = snapshot["generate_profile"]
+            snapshot = {**snapshot, "candidates": retrieve(profile) if retrieve else NO_RETRIEVAL}
+        return run_task(llm, task, snapshot, light_llm=light_llm)
 
-        output = run_task(llm, task, context, light_llm=light_llm)
-        result.outputs[task.key] = output
-        context[task.key] = output
+    pending = list(plan)
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        while pending:
+            ready = [t for t in pending if all(dep in result.outputs for dep in t.inputs if dep in plan_keys)]
+            if not ready:
+                raise RuntimeError(f"Task dependencies can't be met for: {[t.key for t in pending]}")
+            snapshot = dict(context)
+            futures = [(task, pool.submit(run_one, task, snapshot)) for task in ready]
+            for task, future in futures:
+                output = future.result()
+                result.outputs[task.key] = output
+                context[task.key] = output
+            pending = [t for t in pending if t.key not in result.outputs]
 
     return result

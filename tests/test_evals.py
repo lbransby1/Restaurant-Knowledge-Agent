@@ -217,7 +217,7 @@ def test_label_for_names_each_step_from_its_system_prompt():
 
 
 def test_a_full_request_is_timed_stage_by_stage_and_excludes_the_judge():
-    model = FakeModel("both", preferences='{"favorite_cuisines": ["Thai"]}')
+    model = FakeModel("both", preferences='{"favorite_cuisines": ["Thai"], "dietary_restrictions": ["vegetarian"]}')
     search = lambda message, preferences: "- Sakura Garden | cuisine: Thai"  # noqa: E731
 
     def bot(timeline):
@@ -327,7 +327,7 @@ def test_clients_without_usage_still_work_and_count_zero_tokens():
 
 
 def test_a_full_request_counts_tokens_per_stage_and_excludes_the_judge():
-    model = UsageModel("both", preferences='{"favorite_cuisines": ["Thai"]}')
+    model = UsageModel("both", preferences='{"favorite_cuisines": ["Thai"], "dietary_restrictions": ["vegetarian"]}')
 
     def bot(timeline):
         llm = TimedLLM(model, timeline)
