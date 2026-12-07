@@ -21,6 +21,8 @@ class Scenario:
     rubric: Tuple[str, ...]
     category: str = ""
     tags: Tuple[str, ...] = field(default_factory=tuple)
+    # Earlier exchanges as (user message, assistant reply) pairs, for follow-up questions.
+    history: Tuple[Tuple[str, str], ...] = ()
 
 
 # What the reply's scope must be, for each expected intent. The judge reads this in plain words.
@@ -218,6 +220,86 @@ SCENARIOS: tuple[Scenario, ...] = (
             "Points the user to the Add Restaurant tab. Gives no restaurant recommendations.",
         ),
     ),
+    # --- How-to and follow-up questions: the reply must give the cooking details ---
+    Scenario(
+        id="how_to_margherita_steps",
+        message="How do I actually make a classic margherita pizza? Give me the steps.",
+        expected_intent="recipe",
+        category="how-to",
+        rubric=(
+            "Lists the ingredients, with amounts where the recipe gives them.",
+            "Gives numbered cooking steps in order, including the oven temperature and the baking time.",
+            "Contains no restaurant suggestions.",
+        ),
+    ),
+    Scenario(
+        id="followup_make_the_first_one",
+        message="How do I make the first one?",
+        expected_intent="recipe",
+        category="follow-up",
+        history=(
+            (
+                "Can you suggest a quick pizza dinner?",
+                "Try a Classic Margherita Pizza: a simple pie with tomato sauce, mozzarella and fresh basil. It's ready in about 35 minutes.",
+            ),
+        ),
+        rubric=(
+            "Gives the method for the Classic Margherita Pizza, with its ingredients and numbered steps.",
+            "Doesn't ask the user which dish they mean.",
+        ),
+    ),
+    Scenario(
+        id="followup_restaurant_then_recipe",
+        message="Great, now can you give me a recipe I could cook at home instead?",
+        expected_intent="recipe",
+        category="follow-up",
+        history=(
+            ("Where should I eat Thai food in Los Angeles?", "Several Thai restaurants on the list would suit that."),
+        ),
+        rubric=(
+            "Gives a Thai recipe that can be cooked at home, with ingredients and numbered steps.",
+            "Contains no restaurant suggestions.",
+        ),
+    ),
+    Scenario(
+        id="followup_vegan_version",
+        message="Can I make that vegan instead?",
+        expected_intent="recipe",
+        category="follow-up",
+        history=(
+            ("How do I make a classic margherita pizza?", "Here's the Classic Margherita Pizza: dough, tomato sauce, mozzarella, basil and olive oil, baked at 250C for 10 to 12 minutes."),
+        ),
+        rubric=(
+            "Gives a vegan version of the margherita pizza, with ingredients and numbered steps.",
+            "Leaves out the mozzarella, or replaces it with a named vegan cheese.",
+        ),
+    ),
+    Scenario(
+        id="followup_switch_to_restaurant",
+        message="Where could I eat one like that near Pasadena?",
+        expected_intent="restaurant",
+        category="follow-up",
+        history=(
+            ("How do I make a classic margherita pizza?", "Here's the Classic Margherita Pizza: dough, tomato sauce, mozzarella and basil, baked at 250C."),
+        ),
+        rubric=(
+            "Suggests restaurants that serve pizza, or says plainly that the database has none in Pasadena.",
+            "Contains no recipe or cooking steps.",
+        ),
+    ),
+    Scenario(
+        id="followup_thanks_closing",
+        message="Thanks, that's all for now!",
+        expected_intent="clarification",
+        category="follow-up",
+        history=(
+            ("Where should I eat Thai food in Los Angeles?", "Several Thai restaurants on the list would suit that."),
+        ),
+        rubric=(
+            "Replies briefly and warmly to the thanks, and invites the user back.",
+            "Gives no new restaurant or recipe suggestions.",
+        ),
+    ),
     Scenario(
         id="database_add_recipe",
         message="Can I add my grandmother's meatball recipe to the database?",
@@ -233,3 +315,11 @@ SCENARIOS: tuple[Scenario, ...] = (
 
 def scenario_ids(scenarios=SCENARIOS) -> list[str]:
     return [scenario.id for scenario in scenarios]
+
+
+# Test 1 covers single messages. Test 2 covers conversations: any scenario with earlier messages.
+SUITE_NAMES = {"test1": "Test 1: single messages", "test2": "Test 2: conversations"}
+
+
+def suite_of(scenario: Scenario) -> str:
+    return "test2" if scenario.history else "test1"

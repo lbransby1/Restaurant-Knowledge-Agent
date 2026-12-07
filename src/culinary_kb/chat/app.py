@@ -31,7 +31,7 @@ def build_app(llm: ChatLLM, recommend: Callable, add_restaurant: Callable, add_r
     import gradio as gr
 
     def chat(message: str, history) -> str:
-        return handle_message(message, llm, recommend)
+        return handle_message(message, llm, recommend, history)
 
     with gr.Blocks(title="Food Recommendation Chatbot", theme=gr.themes.Soft()) as demo:
         gr.Markdown("# 🍽️ Food Recommendation Chatbot\n\nYour assistant for restaurant and recipe recommendations.")

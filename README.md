@@ -1,6 +1,6 @@
 # Culinary Knowledge Base
 
-**Version 0.4.0.** See [Version 0.4.0](#version-040) for what changed and the measured numbers.
+**Version 0.5.0.** See [Version 0.5.0](#version-050) for what changed and the measured numbers.
 
 A restaurant and food knowledge base built in stages, following the IBM "Agentic AI and RAG" course. The project
 turns free-text restaurant descriptions and food images into structured JSON, indexes them as vectors, and
@@ -17,6 +17,28 @@ vision work. The embedding and retrieval steps run locally.
 | Fuse | Module 2, lab 3 | Text and image results ranked together, with weighted scores | `search`, and the notebook |
 | Agents | Module 3, lab 1 | Six specialized agents and six tasks that turn a user's history into recommendations | `recommend`, Python `run_recommendation_workflow`, and the notebook |
 | Chat | Module 3, lab 3 | Gradio chat app: intent, preferences, recommendations, and adding restaurants | `chat`, and the notebook |
+
+## Version 0.5.0
+
+**Status:** the eval now has two tests. Test 1 (single messages) passes 15 of 20 (75%). Test 2 (conversations) passes 2 of 5 (40%).
+Recipes now include full ingredients and steps, and the bot remembers the last four exchanges. Full metrics are in
+[docs/evaluation/v0.5.0-metrics.md](docs/evaluation/v0.5.0-metrics.md).
+
+### What changed in 0.5.0
+
+- **Two tests.** Test 1 is single messages. Test 2 is conversations, meaning follow-ups that depend on the earlier exchange.
+  Each test has its own score. Run one with `eval --test test1` or `eval --test test2`.
+- **Recipe search.** Recipe requests search `data/processed/augmented_food_recipe.json` and put the full recipe, with its
+  ingredients and numbered method, into the report. Restaurant-only requests skip the search.
+- **Conversation memory.** The chat passes the last four exchanges to the intent classifier, the preference extractor and
+  the report.
+- **Token tracking.** Input and output tokens are recorded per stage, and replies that hit the output limit are counted.
+
+### Still open
+
+- Test 2: three of five conversation scenarios fail, including the restaurant-to-recipe follow-up and the closing thanks.
+- Recipe count: "give me three recipes" can return fewer.
+- The greeting reply doesn't greet the user.
 
 ## Version 0.4.0
 

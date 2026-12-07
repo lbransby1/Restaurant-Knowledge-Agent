@@ -28,7 +28,11 @@ Examples:
 Respond with ONLY the classification label."""
 
 
-def classify_intent(message: str, llm: ChatLLM) -> str:
-    """Return one of ``INTENTS``. Anything the model says that isn't a valid label becomes ``clarification``."""
-    reply = llm.chat(INTENT_PROMPT, message).strip().lower().strip('."\'')
+def classify_intent(message: str, llm: ChatLLM, history: str = "") -> str:
+    """Return one of ``INTENTS``. Anything the model says that isn't a valid label becomes ``clarification``.
+
+    ``history`` is the earlier conversation, if any, so that follow-up questions can be classified.
+    """
+    user_message = message if not history else f"Conversation so far:\n{history}\n\nLatest message: {message}"
+    reply = llm.chat(INTENT_PROMPT, user_message).strip().lower().strip('."\'')
     return reply if reply in INTENTS else "clarification"
