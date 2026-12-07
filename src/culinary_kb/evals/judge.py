@@ -43,8 +43,12 @@ class JudgeVerdict:
 def judge_prompt(scenario: Scenario, reply: str, restaurant_names: Sequence[str]) -> str:
     rubric = "\n".join(f"- {point}" for point in scenario.rubric)
     names = "\n".join(f"- {name}" for name in restaurant_names)
+    earlier = ""
+    if scenario.history:
+        turns = "\n".join(f"User: {user}\nAssistant: {bot}" for user, bot in scenario.history)
+        earlier = f"## Earlier conversation\n{turns}\n\n"
     return (
-        f"## User message\n{scenario.message}\n\n"
+        f"{earlier}## User message\n{scenario.message}\n\n"
         f"## Required scope\n{SCOPE_BY_INTENT[scenario.expected_intent]}\n\n"
         f"## Rubric\n{rubric}\n\n"
         f"## Restaurants in the database\n{names}\n\n"

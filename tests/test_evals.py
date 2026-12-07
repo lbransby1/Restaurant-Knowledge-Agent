@@ -59,7 +59,7 @@ def scenario(**overrides):
 
 
 def recommend_returning(text):
-    return lambda message, preferences, intent: text
+    return lambda message, preferences, intent, history="": text
 
 
 def result_with(total, error="", **timing):

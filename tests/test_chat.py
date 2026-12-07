@@ -85,7 +85,7 @@ def test_clarification_and_database_do_not_call_the_recommender():
 def test_recommendation_intent_passes_message_preferences_and_intent_to_the_recommender():
     seen = {}
 
-    def recommend(message, preferences, intent):
+    def recommend(message, preferences, intent, history=""):
         seen.update(message=message, preferences=preferences, intent=intent)
         return "Here are your picks"
 

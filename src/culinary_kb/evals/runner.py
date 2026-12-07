@@ -25,7 +25,7 @@ from ..agents.specs import TASKS
 from ..chat.bot import Answer, answer_message
 from ..llm import ChatLLM
 from .judge import JudgeVerdict, judge_reply
-from .scenarios import Scenario
+from .scenarios import SUITE_NAMES, Scenario, suite_of
 from .timing import TimedLLM, Timeline, latency_stats
 
 # Intents whose replies must not name a restaurant. Restaurant and "both" replies may name restaurants.
@@ -54,6 +54,7 @@ class ScenarioResult:
     seconds: float  # bot time for this request (same as timings["total"])
     error: str = ""
     timings: dict = field(default_factory=dict)  # see Timeline.summary, plus judge_seconds
+    suite: str = "test1"  # "test1" (single messages) or "test2" (conversations)
 
     @property
     def passed(self) -> bool:
@@ -114,7 +115,7 @@ def run_scenario(
     bot_llm, recommend = bot(timeline)
 
     started = time.perf_counter()
-    answer: Answer = answer_message(scenario.message, bot_llm, recommend)
+    answer: Answer = answer_message(scenario.message, bot_llm, recommend, history=scenario.history)
     total = time.perf_counter() - started
     timings = timeline.summary(total)
 
@@ -147,6 +148,7 @@ def run_scenario(
         seconds=timings["total"],
         error=error,
         timings=timings,
+        suite=suite_of(scenario),
     )
 
 
@@ -180,6 +182,33 @@ def summarize(results: Sequence[ScenarioResult]) -> dict:
     return {"total": len(results), **counts, "routing_failures": sum(not r.routing_ok for r in results)}
 
 
+def suite_summary(results: Sequence[ScenarioResult]) -> dict:
+    """The score for each test: passed and total, and the percentage. A test with no scenarios run is left out."""
+    out = {}
+    for key in ("test1", "test2"):
+        group = [r for r in results if r.suite == key]
+        if not group:
+            continue
+        passed = sum(r.passed for r in group)
+        out[key] = {
+            "name": SUITE_NAMES[key],
+            "passed": passed,
+            "total": len(group),
+            "percent": round(100 * passed / len(group), 1),
+        }
+    return out
+
+
+def format_suites(results: Sequence[ScenarioResult]) -> str:
+    summary = suite_summary(results)
+    if not summary:
+        return "No scores (no scenarios ran)."
+    lines = ["Scores by test"]
+    for key, s in summary.items():
+        lines.append(f"{s['name']:<28} {s['passed']:>3} / {s['total']:<3} {s['percent']:>5.1f}%")
+    return "\n".join(lines)
+
+
 def latency_summary(results: Sequence[ScenarioResult]) -> dict:
     """Median, 90th percentile and max bot time for each stage, over the requests that reached the bot's answer."""
     timed = [r.timings for r in results if r.timings and not r.error]
@@ -209,6 +238,7 @@ def write_report(results: Sequence[ScenarioResult], directory: str | Path, setti
         "run_at": datetime.now().isoformat(timespec="seconds"),
         "settings": settings,
         "summary": summarize(results),
+        "suites": suite_summary(results),
         "latency": latency_summary(results),
         "tokens": token_summary(results),
         "results": [

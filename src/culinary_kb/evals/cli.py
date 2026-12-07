@@ -13,8 +13,10 @@ def add_eval_parser(sub) -> None:
     ev = sub.add_parser("eval", help="Test the chat bot's behaviour and latency with scenarios and an LLM judge")
     ev.add_argument("--only", default="", help="Comma-separated scenario ids to run (default: all)")
     ev.add_argument("--list", action="store_true", help="List the scenario ids and exit")
+    ev.add_argument("--test", choices=["test1", "test2"], default=None, help="Run only Test 1 (single messages) or Test 2 (conversations)")
     ev.add_argument("--no-retrieve", action="store_true", help="Run without the index (retrieval is on by default, as in chat)")
     ev.add_argument("--db", default="data/processed/chroma", help="Chroma folder")
+    ev.add_argument("--recipes", default="data/processed/augmented_food_recipe.json", help="Recipe file the bot searches, as chat does")
     ev.add_argument("--k", type=int, default=20, help="Candidate restaurants to fetch from the index")
     ev.add_argument("--restaurants", default="data/processed/structured_restaurant_data.json", help="Restaurant file; its names are the grounding list")
     ev.add_argument("--judge-model", default=None, help="Model that judges the replies (default: LLM_MODEL)")
@@ -30,10 +32,12 @@ def run_eval_command(args: argparse.Namespace, settings_loader) -> int:
 
     from ..agents.specs import DEFAULT_LIGHT_MODEL
     from ..chat.bot import make_recommender
+    from ..chat.recipes import make_recipe_search
     from ..chat.search import make_chat_search
     from ..llm import build_llm
     from .runner import (
         format_latency,
+        format_suites,
         format_table,
         format_tokens,
         load_restaurant_names,
@@ -41,6 +45,7 @@ def run_eval_command(args: argparse.Namespace, settings_loader) -> int:
         summarize,
         write_report,
     )
+    from .scenarios import suite_of
     from .timing import TimedLLM, timed_search
 
     try:
@@ -51,6 +56,8 @@ def run_eval_command(args: argparse.Namespace, settings_loader) -> int:
 
     wanted = {item.strip() for item in args.only.split(",") if item.strip()}
     scenarios = [s for s in SCENARIOS if not wanted or s.id in wanted]
+    if args.test:
+        scenarios = [s for s in scenarios if suite_of(s) == args.test]
     unknown = wanted - {s.id for s in SCENARIOS}
     if unknown:
         print(f"Unknown scenario ids: {', '.join(sorted(unknown))}", file=sys.stderr)
@@ -74,11 +81,12 @@ def run_eval_command(args: argparse.Namespace, settings_loader) -> int:
     judge_model = args.judge_model or settings.model_id
     judge_llm = build_llm(settings, judge_model)
     names = load_restaurant_names(args.restaurants)
+    recipe_search = make_recipe_search(args.recipes)
 
     def make_bot(timeline):
         llm = TimedLLM(bot_llm, timeline)
         timed = timed_search(search, timeline) if search else None
-        return llm, make_recommender(llm, timed)
+        return llm, make_recommender(llm, timed, recipe_search)
 
     print(
         f"Running {len(scenarios)} scenarios (bot: {DEFAULT_LIGHT_MODEL}, judge: {judge_model}, "
@@ -89,6 +97,8 @@ def run_eval_command(args: argparse.Namespace, settings_loader) -> int:
     results = run_scenarios(scenarios, make_bot, judge_llm, names, workers=args.workers)
 
     print(format_table(results))
+    print()
+    print(format_suites(results))
     print()
     print(format_latency(results))
     print()

@@ -25,10 +25,14 @@ NO_RETRIEVAL = (
     "(Retrieval is turned off for this run, so no index was queried. Base your work on the user profile alone, "
     "and don't describe these results as coming from the index.)"
 )
+NO_RECIPES_NEEDED = "(Recipes aren't part of this request.)"
+NO_RECIPE_SEARCH = "(No recipe collection was searched for this run.)"
 
 DEFAULT_WORKERS = 4
 
 Retrieve = Callable[[str], str]
+# Finds full recipes for the request. It is given the profile, and the chat binds it to the user's message.
+Recipes = Callable[[str], str]
 
 
 @dataclass
@@ -57,18 +61,26 @@ def run_task(llm: ChatLLM, task: TaskSpec, context: Dict[str, str], light_llm: O
 
 
 def _plan(route: Optional[str], preferences: Optional[Mapping]) -> tuple[TaskSpec, ...]:
-    """The tasks to run, in the lab's order. The recommendation task reads only the outputs that are in the plan."""
-    if route is None:
-        return TASKS
-    keys = tasks_for(route, preferences)
-    planned = tuple(task for task in TASKS if task.key in keys)
-    trimmed = []
-    for task in planned:
+    """The tasks to run, in the lab's order. The report reads only the outputs in the plan, plus the recipes and scope."""
+    keys = tasks_for(route, preferences) if route is not None else tuple(task.key for task in TASKS)
+    planned = []
+    for task in TASKS:
+        if task.key not in keys:
+            continue
         if task.key == "generate_recommendations":
-            inputs = tuple(key for key in task.inputs if key in keys) + ("scope",)
+            inputs = tuple(key for key in task.inputs if key in keys) + ("recipes", "scope")
             task = replace(task, inputs=inputs)
-        trimmed.append(task)
-    return tuple(trimmed)
+        planned.append(task)
+    return tuple(planned)
+
+
+def _recipes_for_report(route: Optional[str], recipes: Optional[Recipes], profile: str) -> str:
+    """The full recipes for the report: none for a restaurant request, and a note when no collection is searched."""
+    if route == "restaurant":
+        return NO_RECIPES_NEEDED
+    if recipes is None:
+        return NO_RECIPE_SEARCH
+    return recipes(profile)
 
 
 def run_recommendation_workflow(
@@ -79,6 +91,7 @@ def run_recommendation_workflow(
     route: Optional[str] = None,
     preferences: Optional[Mapping] = None,
     workers: int = DEFAULT_WORKERS,
+    recipes: Optional[Recipes] = None,
 ) -> WorkflowResult:
     """Run the planned tasks and return every output.
 
@@ -92,15 +105,15 @@ def run_recommendation_workflow(
     plan = _plan(route, preferences)
     plan_keys = {task.key for task in plan}
     result = WorkflowResult()
-    context: Dict[str, str] = {"user_data": user_data}
-    if route is not None:
-        context["scope"] = SCOPE_BY_ROUTE[route]
+    context: Dict[str, str] = {"user_data": user_data, "scope": SCOPE_BY_ROUTE[route or "both"]}
 
     def run_one(task: TaskSpec, snapshot: Dict[str, str]) -> str:
         if task.key == "retrieve_candidates":
             # Fetch candidates just before the RAG Retriever runs, using the profile from step 1.
             profile = snapshot["generate_profile"]
             snapshot = {**snapshot, "candidates": retrieve(profile) if retrieve else NO_RETRIEVAL}
+        if task.key == "generate_recommendations":
+            snapshot = {**snapshot, "recipes": _recipes_for_report(route, recipes, snapshot["generate_profile"])}
         return run_task(llm, task, snapshot, light_llm=light_llm)
 
     pending = list(plan)

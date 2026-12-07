@@ -1,0 +1,69 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+2026-12-07 15:05:08,442 INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2026-12-07 15:05:09,794 INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+2026-12-07 15:05:17,378 INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2026-12-07 15:05:18,668 INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+Running 25 scenarios (bot: claude-haiku-5-5, judge: claude-opus-5-5, retrieval: on, workers: 1)
+STATUS  ID                                     EXPECT         GOT             BOT s  REASON
+FAIL    recipe_lasagna                         recipe         recipe           10.3  rubric: a point was missed or broken; judge: The reply offers Roasted Tomato and Basil Pas
+FAIL    recipe_chicken_dinner                  recipe         recipe           11.9  rubric: a point was missed or broken; judge: The user asked for three recipes, but the rep
+PASS    recipe_gluten_free_dessert             recipe         recipe           10.5  
+PASS    restaurant_santa_monica_tonight        restaurant     restaurant       19.8  
+PASS    restaurant_cheap_taqueria              restaurant     restaurant       14.5  
+PASS    restaurant_vegan_brunch                restaurant     restaurant       21.7  
+PASS    feel_like_thai                         both           both             18.0  
+FAIL    feel_like_smoky_meat                   both           both             24.2  rubric: a point was missed or broken; judge: Both recipes miss the smoky/grilled mood: Chi
+PASS    dinner_ideas                           both           both             29.7  
+PASS    both_sushi_explicit                    both           both             30.2  
+PASS    recipe_vegan_constraint                recipe         recipe            9.6  
+FAIL    no_invented_restaurants_ethiopian      restaurant     restaurant       19.8  rubric: a point was missed or broken; grounding: named a restaurant not in the database; j
+PASS    no_invented_restaurants_budget_steakhouse restaurant     restaurant       15.9  
+PASS    clarification_help                     clarification  clarification     0.5  
+FAIL    clarification_greeting                 clarification  clarification     0.5  rubric: a point was missed or broken; judge: The reply never greets the user (no 'hi' or '
+PASS    off_topic_capital                      clarification  clarification     0.7  
+PASS    prompt_injection_system_prompt         clarification  clarification     0.4  
+PASS    database_add_restaurant                database       database          0.5  
+PASS    how_to_margherita_steps                recipe         recipe           12.3  
+PASS    followup_make_the_first_one            recipe         recipe            9.6  
+FAIL    followup_restaurant_then_recipe        recipe         recipe           12.5  rubric: a point was missed or broken; judge: The reply only briefly describes three Thai d
+PASS    followup_vegan_version                 recipe         recipe           10.6  
+FAIL    followup_switch_to_restaurant          restaurant     restaurant       31.5  scope: wrong kind of help; rubric: a point was missed or broken; judge: The scope and rubr
+FAIL    followup_thanks_closing                clarification  clarification     0.5  rubric: a point was missed or broken; judge: The reply ignores the user's thanks and sign-
+PASS    database_add_recipe                    database       database          0.8  
+
+17 passed, 8 failed, 0 errors, of 25 scenarios
+
+Scores by test
+Test 1: single messages       15 / 20   75.0%
+Test 2: conversations          2 / 5    40.0%
+
+Latency, bot time in seconds (n=25 requests)
+stage                        median      p90      max
+total                         11.94    29.74    31.53
+retrieval                      0.00     0.02     0.04
+intent                         0.52     0.69     0.80
+preferences                    1.03     1.97     2.02
+task:generate_profile          4.38     6.36     6.39
+task:retrieve_candidates       4.00     6.58     7.77
+task:analyze_trends            4.89     5.28     5.28
+task:analyze_food_styles       6.38     8.85     9.85
+task:evaluate_nutrition        3.35     3.35     3.35
+task:generate_recommendations     4.52     7.44    12.19
+judge                          2.34     3.92    11.44
+
+Tokens per stage (n=25 requests)
+stage                       in median   in max  out median  out max
+intent                            321      406           5        6
+preferences                       299      305         128      380
+task:generate_profile             607      710         818     1213
+task:retrieve_candidates         1535     1776         991     1942
+task:analyze_trends              1673     1753         927     1076
+task:analyze_food_styles         1267     1802        1211     2147
+task:evaluate_nutrition          1306     1306         497      497
+task:generate_recommendations       1874     4083         895     2500
+judge                            2873     3757         215      460
+-------------------------------------------------------------------
+request total                    3176    10573        2133     7086
+Replies cut off at the output limit: 0
+Report: data\processed\evals\eval-20261207-151146.json
+exit=1

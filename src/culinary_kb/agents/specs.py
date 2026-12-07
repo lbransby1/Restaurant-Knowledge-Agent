@@ -207,13 +207,18 @@ TASKS: tuple[TaskSpec, ...] = (
         key="generate_recommendations",
         agent="recommendation",
         description=(
-            "Write the final recommendations: up to five restaurants and up to five recipes. For each, give one or two "
-            "sentences on why it fits the user's profile. Write in an engaging, warm tone. Don't describe your steps, "
-            "your status, or any missing data."
+            "Reply to the user's latest message as a warm, knowledgeable food expert talking to them directly. "
+            "Answer what they asked first. Use the conversation so far to understand follow-up questions, such as "
+            "'how do I make the first one?'. If the user asks how to make a dish, or asks for the steps, give the full "
+            "recipe for it: every ingredient with its amount, then the method as numbered steps. Copy the ingredients "
+            "and steps from the candidate recipes when one fits, and don't shorten them. Otherwise, suggest up to three "
+            "recipes and up to three restaurants, each with one or two sentences on why it fits the user. "
+            "Don't describe your process, the database, the index, or any missing data unless the user needs to know."
         ),
         expected_output=(
-            "A short report with a restaurants section and a recipes section. Each section has up to five items, and "
-            "each item is its name followed by one or two sentences. No preamble and no closing notes."
+            "A conversational reply in plain prose, with simple lists where they help. Use headings only if the reply "
+            "has both restaurants and recipes. Any recipe the user asked to cook has an ingredients list and numbered "
+            "steps. No preamble and no closing summary."
         ),
         inputs=(
             "generate_profile",
