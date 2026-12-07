@@ -113,11 +113,12 @@ def test_recommender_runs_the_six_agent_workflow_and_returns_the_report():
     report = recommend("Vegan dinner please", {"dietary_restrictions": ["vegan"]}, "both")
 
     assert report == "workflow output"
-    assert len(llm.calls) == 6  # one call per agent task
+    assert len(llm.calls) == 7  # one call per agent task, including the fit check
     user_messages = [user for _, user in llm.calls]
     assert any("Request type: both" in message for message in user_messages)
     assert any("Vegan dinner please" in message for message in user_messages)
-    assert AGENTS["recommendation"].role in llm.calls[-1][0]
+    assert AGENTS["fit_reviewer"].role in llm.calls[-1][0]
+    assert AGENTS["recommendation"].role in llm.calls[-2][0]
 
 
 def test_add_restaurant_saves_a_validated_record_and_keeps_a_backup(tmp_path):

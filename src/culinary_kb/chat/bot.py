@@ -21,7 +21,7 @@ Recommender = Callable[[str, Dict[str, Any], str, str], str]
 HISTORY_TURNS = 4  # how many earlier exchanges the bot sees
 HISTORY_CHARS = 600  # longest text kept from each earlier message
 
-CLARIFICATION_REPLY = """I'm your food recommendation assistant. I can help you with:
+CLARIFICATION_REPLY = """Hi there! I'm your food recommendation assistant. I can help you with:
 
 - **Restaurant recommendations**: tell me your cuisine preferences, dietary restrictions and occasion.
 - **Recipe recommendations**: tell me what you'd like to cook, and I'll give you the ingredients and steps.
@@ -118,6 +118,7 @@ def make_recommender(
     llm: ChatLLM,
     search: Optional[Callable[[str, Dict[str, Any]], str]] = None,
     recipe_search: Optional[Callable[[str], str]] = None,
+    on_outputs: Optional[Callable[[Dict[str, str]], None]] = None,
 ) -> Recommender:
     """Build the recommender that runs the agents the router picks for the intent.
 
@@ -151,6 +152,8 @@ def make_recommender(
             preferences=preferences,
             recipes=recipes,
         )
+        if on_outputs is not None:
+            on_outputs(dict(result.outputs))  # every agent's output, for debugging (the eval keeps them)
         return result.recommendations
 
     return recommend

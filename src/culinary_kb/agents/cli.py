@@ -27,6 +27,7 @@ SECTION_TITLES = {
     "analyze_food_styles": "4. Food styles",
     "evaluate_nutrition": "5. Nutrition",
     "generate_recommendations": "6. Recommendations",
+    "check_fit": "7. Request fit check",
 }
 
 
@@ -109,7 +110,9 @@ def _print_dry_run(llm: DryRunLLM, show_prompts: bool, light_model: str, heavy_m
 
 def _print_result(result: WorkflowResult, steps: bool) -> None:
     for task in TASKS:
-        if steps or task.key == "generate_recommendations":
+        if task.key not in result.outputs:  # a route can leave tasks out
+            continue
+        if steps or task.key in ("generate_recommendations", "check_fit"):
             print("=" * 80)
             print(SECTION_TITLES[task.key])
             print("=" * 80)

@@ -22,6 +22,8 @@ class Timeline:
     tokens: list[tuple[str, int, int]] = field(default_factory=list)  # (label, input tokens, output tokens)
     cut_off: list[str] = field(default_factory=list)  # labels of replies that hit the output limit
     retrieval_seconds: float = 0.0
+    # Every agent task's output for this request, keyed by task (see WorkflowResult.outputs).
+    outputs: dict = field(default_factory=dict)
 
     def summary(self, total_seconds: float) -> dict:
         """The timings as a plain dict: the wall-clock total, retrieval, one entry per stage, and each task."""

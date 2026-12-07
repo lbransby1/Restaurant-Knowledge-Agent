@@ -15,6 +15,7 @@ INPUT_TITLES = {
     "analyze_trends": "Food trend analysis",
     "analyze_food_styles": "Food style analysis",
     "evaluate_nutrition": "Nutrition evaluation",
+    "generate_recommendations": "Draft reply to the user",
     "scope": "Scope of this report",
     "recipes": "Full recipes from the recipe collection",
 }

@@ -12,10 +12,12 @@ have finished. In the full design, the trend, food style and nutrition analyses 
 
 from __future__ import annotations
 
+import json
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field, replace
 from typing import Callable, Dict, Mapping, Optional, Sequence
 
+from ..ingestion.extraction import _strip_code_fences
 from ..llm import ChatLLM
 from .prompts import agent_system_prompt, task_user_message
 from .router import SCOPE_BY_ROUTE, tasks_for
@@ -43,8 +45,27 @@ class WorkflowResult:
 
     @property
     def recommendations(self) -> str:
-        """The final output: the Recommendation Expert's report."""
-        return self.outputs["generate_recommendations"]
+        """The reply to show: the Recommendation Expert's report, with a fit note above it when the reviewer found gaps."""
+        draft = self.outputs["generate_recommendations"]
+        note = fit_note(self.outputs.get("check_fit", ""))
+        return f"{note}\n\n{draft}" if note else draft
+
+
+def fit_note(raw: str) -> str:
+    """The note from the fit reviewer, or an empty string. Anything unreadable, or an exact match, gives no note.
+
+    The note is shown above the draft and the draft itself is never changed, so recipe steps stay as written.
+    """
+    if not raw:
+        return ""
+    try:
+        data = json.loads(_strip_code_fences(raw))
+    except (json.JSONDecodeError, TypeError):
+        return ""
+    if not isinstance(data, dict) or data.get("match") == "exact":
+        return ""
+    note = data.get("note")
+    return note.strip() if isinstance(note, str) else ""
 
 
 def run_task(llm: ChatLLM, task: TaskSpec, context: Dict[str, str], light_llm: Optional[ChatLLM] = None) -> str:
@@ -70,6 +91,10 @@ def _plan(route: Optional[str], preferences: Optional[Mapping]) -> tuple[TaskSpe
         if task.key == "generate_recommendations":
             inputs = tuple(key for key in task.inputs if key in keys) + ("recipes", "scope")
             task = replace(task, inputs=inputs)
+        if task.key == "check_fit":
+            # The reviewer reads the request, the draft, the recipes, and the restaurant candidates when they were fetched.
+            candidates = ("retrieve_candidates",) if "retrieve_candidates" in keys else ()
+            task = replace(task, inputs=("user_data", "generate_recommendations", "recipes") + candidates)
         planned.append(task)
     return tuple(planned)
 
@@ -112,7 +137,7 @@ def run_recommendation_workflow(
             # Fetch candidates just before the RAG Retriever runs, using the profile from step 1.
             profile = snapshot["generate_profile"]
             snapshot = {**snapshot, "candidates": retrieve(profile) if retrieve else NO_RETRIEVAL}
-        if task.key == "generate_recommendations":
+        if task.key in ("generate_recommendations", "check_fit"):
             snapshot = {**snapshot, "recipes": _recipes_for_report(route, recipes, snapshot["generate_profile"])}
         return run_task(llm, task, snapshot, light_llm=light_llm)
 

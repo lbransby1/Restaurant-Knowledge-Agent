@@ -17,6 +17,7 @@ STYLES = "analyze_food_styles"
 TRENDS = "analyze_trends"
 NUTRITION = "evaluate_nutrition"
 REPORT = "generate_recommendations"
+CHECK = "check_fit"
 RESTRICTED = {"dietary_restrictions": ["vegan"]}
 
 
@@ -60,7 +61,7 @@ def run(route, preferences=None, model=None, retrieve=lambda profile: "- Sakura 
 # --- the router ---
 
 def test_a_recipe_request_runs_only_the_profile_and_the_report():
-    assert tasks_for("recipe") == (PROFILE, REPORT)
+    assert tasks_for("recipe") == (PROFILE, REPORT, CHECK)
 
 
 def test_a_recipe_request_never_needs_nutrition_even_with_restrictions():
@@ -68,11 +69,11 @@ def test_a_recipe_request_never_needs_nutrition_even_with_restrictions():
 
 
 def test_a_restaurant_request_runs_retrieval_and_food_style_only():
-    assert tasks_for("restaurant") == (PROFILE, RETRIEVE, STYLES, REPORT)
+    assert tasks_for("restaurant") == (PROFILE, RETRIEVE, STYLES, REPORT, CHECK)
 
 
 def test_a_both_request_adds_the_trend_analysis():
-    assert tasks_for("both") == (PROFILE, RETRIEVE, STYLES, TRENDS, REPORT)
+    assert tasks_for("both") == (PROFILE, RETRIEVE, STYLES, TRENDS, REPORT, CHECK)
 
 
 def test_nutrition_is_added_only_when_the_user_has_dietary_restrictions():
@@ -130,11 +131,11 @@ def test_the_report_only_reads_the_outputs_its_route_produced():
     assert "## Nutrition evaluation" not in report_message
 
 
-def test_without_a_route_all_six_tasks_run_as_before():
+def test_without_a_route_all_seven_tasks_run_as_before():
     model = TaskModel()
     result = run_recommendation_workflow(model, "user data", retrieve=lambda p: "x")
     assert set(model.calls) == set(TASKS_BY_KEY)
-    assert len(model.calls) == 6
+    assert len(model.calls) == 7
 
 
 def test_without_retrieval_the_retriever_task_says_so():
@@ -164,7 +165,8 @@ def test_a_task_waits_for_the_tasks_it_reads():
     model, _ = run("both", RESTRICTED, workers=4)
     assert model.calls[0] == PROFILE
     assert model.calls.index(RETRIEVE) > model.calls.index(PROFILE)
-    assert model.calls[-1] == REPORT
+    assert model.calls[-1] == CHECK
+    assert model.calls.index(REPORT) > model.calls.index(TRENDS)
     for analysis in (STYLES, TRENDS, NUTRITION):
         assert model.calls.index(analysis) > model.calls.index(RETRIEVE)
         assert model.calls.index(analysis) < model.calls.index(REPORT)

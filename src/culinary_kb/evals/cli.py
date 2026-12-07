@@ -22,6 +22,7 @@ def add_eval_parser(sub) -> None:
     ev.add_argument("--judge-model", default=None, help="Model that judges the replies (default: LLM_MODEL)")
     ev.add_argument("--workers", type=int, default=1, help="Scenarios to run at the same time. Keep at 1 for accurate latency.")
     ev.add_argument("--out", default="data/processed/evals", help="Folder for the JSON report")
+    ev.add_argument("--steps", action="store_true", help="Print every agent's output for each scenario, to find where an agent goes wrong")
 
 
 def run_eval_command(args: argparse.Namespace, settings_loader) -> int:
@@ -37,6 +38,7 @@ def run_eval_command(args: argparse.Namespace, settings_loader) -> int:
     from ..llm import build_llm
     from .runner import (
         format_latency,
+        format_steps,
         format_suites,
         format_table,
         format_tokens,
@@ -86,7 +88,7 @@ def run_eval_command(args: argparse.Namespace, settings_loader) -> int:
     def make_bot(timeline):
         llm = TimedLLM(bot_llm, timeline)
         timed = timed_search(search, timeline) if search else None
-        return llm, make_recommender(llm, timed, recipe_search)
+        return llm, make_recommender(llm, timed, recipe_search, on_outputs=timeline.outputs.update)
 
     print(
         f"Running {len(scenarios)} scenarios (bot: {DEFAULT_LIGHT_MODEL}, judge: {judge_model}, "
@@ -96,6 +98,9 @@ def run_eval_command(args: argparse.Namespace, settings_loader) -> int:
         print("Note: with more than one worker, scenarios slow each other down, so the latency numbers are inflated.")
     results = run_scenarios(scenarios, make_bot, judge_llm, names, workers=args.workers)
 
+    if args.steps:
+        print(format_steps(results))
+        print()
     print(format_table(results))
     print()
     print(format_suites(results))

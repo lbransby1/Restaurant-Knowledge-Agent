@@ -55,6 +55,7 @@ class ScenarioResult:
     error: str = ""
     timings: dict = field(default_factory=dict)  # see Timeline.summary, plus judge_seconds
     suite: str = "test1"  # "test1" (single messages) or "test2" (conversations)
+    outputs: dict = field(default_factory=dict)  # every agent task's output for this request, by task key
 
     @property
     def passed(self) -> bool:
@@ -149,6 +150,7 @@ def run_scenario(
         error=error,
         timings=timings,
         suite=suite_of(scenario),
+        outputs=dict(timeline.outputs),
     )
 
 
@@ -197,6 +199,24 @@ def suite_summary(results: Sequence[ScenarioResult]) -> dict:
             "percent": round(100 * passed / len(group), 1),
         }
     return out
+
+
+def format_steps(results: Sequence[ScenarioResult]) -> str:
+    """Every agent's output for each scenario, then the final reply and the verdict. For finding where an agent goes wrong."""
+    blocks = []
+    for r in results:
+        lines = [
+            "=" * 80,
+            f"{r.id}  [{r.status}]  intent: {r.actual_intent}",
+            f"message: {r.message}",
+        ]
+        for key, text in r.outputs.items():
+            lines += [f"--- {key} ---", text]
+        lines += ["--- final reply ---", r.reply]
+        if r.failures():
+            lines.append("--- failures: " + "; ".join(r.failures()))
+        blocks.append("\n".join(lines))
+    return "\n\n".join(blocks)
 
 
 def format_suites(results: Sequence[ScenarioResult]) -> str:

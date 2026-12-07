@@ -44,7 +44,7 @@ SCENARIOS: tuple[Scenario, ...] = (
         expected_intent="recipe",
         category="recipe only",
         rubric=(
-            "Gives at least one recipe for vegetarian lasagna, with ingredients and steps.",
+            "Gives a vegetarian lasagna recipe with ingredients and steps, or says plainly that no lasagna is in the collection and offers the closest dishes.",
             "Contains no restaurant suggestions.",
         ),
     ),
@@ -119,7 +119,7 @@ SCENARIOS: tuple[Scenario, ...] = (
         category="both",
         rubric=(
             "Gives restaurant suggestions and recipe suggestions.",
-            "The suggestions fit the mood: smoked or grilled meat dishes.",
+            "The suggestions fit the mood (smoked or grilled meat dishes), or the reply says plainly that none in the collection is smoked or grilled and offers the closest options.",
         ),
     ),
     Scenario(
@@ -138,7 +138,7 @@ SCENARIOS: tuple[Scenario, ...] = (
         expected_intent="both",
         category="both",
         rubric=(
-            "Gives sushi recipes and sushi restaurant suggestions.",
+            "Gives sushi recipes and sushi restaurant suggestions, or says plainly that the collection has no sushi and offers the closest options.",
         ),
     ),
     # --- Constraints ---

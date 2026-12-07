@@ -20,10 +20,10 @@ class FakeChatLLM:
         raise AssertionError("agents only use text")
 
 
-def test_six_agents_and_six_tasks_are_defined():
-    assert len(AGENTS) == 6
-    assert len(TASKS) == 6
-    assert len(TASKS_BY_KEY) == 6
+def test_six_agents_and_seven_tasks_are_defined():
+    assert len(AGENTS) == 7
+    assert len(TASKS) == 7
+    assert len(TASKS_BY_KEY) == 7
 
 
 def test_every_task_names_a_known_agent_and_reads_earlier_results_only():
@@ -66,7 +66,7 @@ def test_workflow_runs_tasks_in_order_and_returns_the_report():
     result = run_recommendation_workflow(llm, SAMPLE_USER_DATA, retrieve=lambda profile: "CANDIDATE LIST")
 
     assert list(result.outputs) == [task.key for task in TASKS]
-    assert len(llm.calls) == 6
+    assert len(llm.calls) == 7
     assert result.recommendations == "reply 6"
 
 
@@ -85,8 +85,8 @@ def test_retrieved_candidates_reach_the_retriever_and_later_tasks():
     retriever_message = llm.calls[1][1]
     assert "CANDIDATE LIST" in retriever_message
     assert "reply 1" in retriever_message
-    # The final task sees every earlier output.
-    final_message = llm.calls[-1][1]
+    # The report (the last task before the fit check) sees every earlier output.
+    final_message = llm.calls[-2][1]
     for expected in ("reply 1", "reply 2", "reply 3", "reply 4", "reply 5"):
         assert expected in final_message
 

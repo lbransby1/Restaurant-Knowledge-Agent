@@ -1,6 +1,6 @@
 # Culinary Knowledge Base
 
-**Version 0.5.0.** See [Version 0.5.0](#version-050) for what changed and the measured numbers.
+**Version 0.5.1.** See [Version 0.5.1](#version-051) for what changed and the measured numbers.
 
 A restaurant and food knowledge base built in stages, following the IBM "Agentic AI and RAG" course. The project
 turns free-text restaurant descriptions and food images into structured JSON, indexes them as vectors, and
@@ -17,6 +17,23 @@ vision work. The embedding and retrieval steps run locally.
 | Fuse | Module 2, lab 3 | Text and image results ranked together, with weighted scores | `search`, and the notebook |
 | Agents | Module 3, lab 1 | Six specialized agents and six tasks that turn a user's history into recommendations | `recommend`, Python `run_recommendation_workflow`, and the notebook |
 | Chat | Module 3, lab 3 | Gradio chat app: intent, preferences, recommendations, and adding restaurants | `chat`, and the notebook |
+
+## Version 0.5.1
+
+**Status:** Test 1 (single messages) passes 19 of 20 (95%). The one failure is a real bot gap: the gluten-free dessert reply
+gives no recipe steps. Three Test 1 rubrics now also pass when the reply says the collection has no match, so this score is
+not directly comparable with earlier runs. Full metrics, including the rubric changes, are in
+[docs/evaluation/v0.5.1-metrics.md](docs/evaluation/v0.5.1-metrics.md).
+
+### What changed in 0.5.1
+
+- **Fit check.** The last agent compares the request with the reply. If something isn't met, it adds a short note above the
+  reply and leaves the draft's text unchanged. It runs on every route.
+- **Restaurant grounding.** The report names only restaurants from the retrieved list, and says so when nothing matches.
+- **Recipe detail.** A request for a recipe gets its full ingredients and steps. A recipe is not described as smoky or
+  gluten-free unless its ingredients or method show it.
+- **Profile.** A chat request is not treated as a stated preference.
+- **Debugging.** `eval --steps` prints every agent's output for each scenario. The JSON report keeps them too.
 
 ## Version 0.5.0
 

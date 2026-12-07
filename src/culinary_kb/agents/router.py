@@ -22,9 +22,16 @@ SCOPE_BY_ROUTE = {
 
 # Task keys that each route runs, in the lab's order. Dependencies are resolved by the workflow, not here.
 _BASE_BY_ROUTE = {
-    "recipe": ("generate_profile", "generate_recommendations"),
-    "restaurant": ("generate_profile", "retrieve_candidates", "analyze_food_styles", "generate_recommendations"),
-    "both": ("generate_profile", "retrieve_candidates", "analyze_food_styles", "analyze_trends", "generate_recommendations"),
+    "recipe": ("generate_profile", "generate_recommendations", "check_fit"),
+    "restaurant": ("generate_profile", "retrieve_candidates", "analyze_food_styles", "generate_recommendations", "check_fit"),
+    "both": (
+        "generate_profile",
+        "retrieve_candidates",
+        "analyze_food_styles",
+        "analyze_trends",
+        "generate_recommendations",
+        "check_fit",
+    ),
 }
 
 
