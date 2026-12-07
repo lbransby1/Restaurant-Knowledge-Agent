@@ -1,0 +1,23 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Generated outputs (regenerate with the pipeline)
+data/processed/*
+!data/processed/.gitkeep
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Lab 2 raw images (large; re-download from the lab if needed)
+data/raw/lab2/*.zip
+data/raw/lab2/synthetic_recipe_images/

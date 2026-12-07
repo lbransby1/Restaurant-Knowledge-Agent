@@ -1,0 +1,108 @@
+"""The ``eval`` command: runs the behaviour scenarios against the chat bot, times each step, and prints the results."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+import time
+
+from .scenarios import SCENARIOS
+
+
+def add_eval_parser(sub) -> None:
+    ev = sub.add_parser("eval", help="Test the chat bot's behaviour and latency with scenarios and an LLM judge")
+    ev.add_argument("--only", default="", help="Comma-separated scenario ids to run (default: all)")
+    ev.add_argument("--list", action="store_true", help="List the scenario ids and exit")
+    ev.add_argument("--no-retrieve", action="store_true", help="Run without the index (retrieval is on by default, as in chat)")
+    ev.add_argument("--db", default="data/processed/chroma", help="Chroma folder")
+    ev.add_argument("--k", type=int, default=20, help="Candidate restaurants to fetch from the index")
+    ev.add_argument("--restaurants", default="data/processed/structured_restaurant_data.json", help="Restaurant file; its names are the grounding list")
+    ev.add_argument("--judge-model", default=None, help="Model that judges the replies (default: LLM_MODEL)")
+    ev.add_argument("--workers", type=int, default=1, help="Scenarios to run at the same time. Keep at 1 for accurate latency.")
+    ev.add_argument("--out", default="data/processed/evals", help="Folder for the JSON report")
+
+
+def run_eval_command(args: argparse.Namespace, settings_loader) -> int:
+    if args.list:
+        for scenario in SCENARIOS:
+            print(f"{scenario.id:<42} {scenario.expected_intent:<14} {scenario.message}")
+        return 0
+
+    from ..agents.specs import DEFAULT_LIGHT_MODEL
+    from ..chat.bot import make_recommender
+    from ..chat.search import make_chat_search
+    from ..llm import build_llm
+    from .runner import (
+        format_latency,
+        format_table,
+        format_tokens,
+        load_restaurant_names,
+        run_scenarios,
+        summarize,
+        write_report,
+    )
+    from .timing import TimedLLM, timed_search
+
+    try:
+        settings = settings_loader()
+    except RuntimeError as exc:
+        print(f"Configuration error: {exc}", file=sys.stderr)
+        return 2
+
+    wanted = {item.strip() for item in args.only.split(",") if item.strip()}
+    scenarios = [s for s in SCENARIOS if not wanted or s.id in wanted]
+    unknown = wanted - {s.id for s in SCENARIOS}
+    if unknown:
+        print(f"Unknown scenario ids: {', '.join(sorted(unknown))}", file=sys.stderr)
+        return 2
+
+    retrieve = not args.no_retrieve
+    search = None
+    load_seconds = 0.0
+    if retrieve:
+        # Loading the index and embedding models happens once, before any request. It is not part of request latency.
+        started = time.perf_counter()
+        try:
+            search = make_chat_search(args.db, args.k)
+        except Exception as exc:
+            print(f"Could not load the index at {args.db}: {exc}. Run `index` first, or use --no-retrieve.", file=sys.stderr)
+            return 2
+        load_seconds = round(time.perf_counter() - started, 2)
+
+    # The bot runs on the same light model as `chat`, so the eval tests what users get.
+    bot_llm = build_llm(settings, DEFAULT_LIGHT_MODEL)
+    judge_model = args.judge_model or settings.model_id
+    judge_llm = build_llm(settings, judge_model)
+    names = load_restaurant_names(args.restaurants)
+
+    def make_bot(timeline):
+        llm = TimedLLM(bot_llm, timeline)
+        timed = timed_search(search, timeline) if search else None
+        return llm, make_recommender(llm, timed)
+
+    print(
+        f"Running {len(scenarios)} scenarios (bot: {DEFAULT_LIGHT_MODEL}, judge: {judge_model}, "
+        f"retrieval: {'on' if retrieve else 'off'}, workers: {args.workers})"
+    )
+    if args.workers > 1:
+        print("Note: with more than one worker, scenarios slow each other down, so the latency numbers are inflated.")
+    results = run_scenarios(scenarios, make_bot, judge_llm, names, workers=args.workers)
+
+    print(format_table(results))
+    print()
+    print(format_latency(results))
+    print()
+    print(format_tokens(results))
+    settings_used = {
+        "bot_model": DEFAULT_LIGHT_MODEL,
+        "judge_model": judge_model,
+        "retrieve": retrieve,
+        "index_load_seconds": load_seconds,
+        "restaurants_file": args.restaurants,
+        "restaurant_count": len(names),
+        "scenario_count": len(scenarios),
+        "workers": args.workers,
+    }
+    path = write_report(results, args.out, settings_used)
+    print(f"Report: {path}")
+    return 0 if summarize(results)["pass"] == len(results) else 1

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "chat",
+      "runtimeExecutable": "C:\\Users\\bra84720\\Training Projects\\IBM Agentic AI and RAG\\.venv\\Scripts\\python.exe",
+      "runtimeArgs": ["-m", "culinary_kb", "chat", "--retrieve"],
+      "port": 7860
+    }
+  ]
+}
