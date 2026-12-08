@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Callable
+from typing import Callable, Optional
 
 from ..llm import ChatLLM
 from .bot import handle_message
@@ -32,6 +32,7 @@ def build_app(
     add_restaurant: Callable,
     add_recipe: Callable,
     allow_vague: bool = False,
+    answer_fn: Optional[Callable] = None,
 ):
     """Build the Gradio interface. ``recommend`` and the add functions are passed in, so tests can replace them.
 
@@ -40,6 +41,8 @@ def build_app(
     import gradio as gr
 
     def chat(message: str, history) -> str:
+        if answer_fn is not None:  # the generator + critic experiment (chat --architecture generator-critic)
+            return answer_fn(message, llm, recommend, history, allow_vague=allow_vague).reply
         return handle_message(message, llm, recommend, history, allow_vague=allow_vague)
 
     with gr.Blocks(title="Food Recommendation Chatbot", theme=gr.themes.Soft()) as demo:

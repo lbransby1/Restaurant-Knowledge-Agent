@@ -35,8 +35,12 @@ MIN_NAME_LENGTH = 5  # shorter names ("Cafe", "Bar") match ordinary words and wo
 Recommend = Callable[[str, dict, str], str]
 # Builds the bot for one scenario. It receives that scenario's timeline and returns (model, recommender).
 BotFactory = Callable[[Timeline], Tuple[ChatLLM, Recommend]]
+# Answers one message: (message, model, recommender, history, allow_vague) -> Answer. ``answer_message`` is the agents
+# design. ``chat.dialogue.answer_dialogue`` is the generator + critic experiment, and takes its Grounding in the
+# recommender slot.
+AnswerFn = Callable[..., Answer]
 
-LATENCY_STAGES = ("total", "retrieval", "intent", "preferences")
+LATENCY_STAGES = ("total", "retrieval", "intent", "preferences", "generator", "critic")
 
 
 @dataclass
@@ -54,7 +58,7 @@ class ScenarioResult:
     seconds: float  # bot time for this request (same as timings["total"])
     error: str = ""
     timings: dict = field(default_factory=dict)  # see Timeline.summary, plus judge_seconds
-    suite: str = "test1"  # "test1" (single messages) or "test2" (conversations)
+    suite: str = "test1"  # "test1" (single messages), "test2" (conversations), "casual" or "offer"
     outputs: dict = field(default_factory=dict)  # every agent task's output for this request, by task key
 
     @property
@@ -112,12 +116,13 @@ def run_scenario(
     judge: ChatLLM,
     restaurant_names: Sequence[str],
     allow_vague: bool = False,
+    answer_fn: AnswerFn = answer_message,
 ) -> ScenarioResult:
     timeline = Timeline()
     bot_llm, recommend = bot(timeline)
 
     started = time.perf_counter()
-    answer: Answer = answer_message(
+    answer: Answer = answer_fn(
         scenario.message, bot_llm, recommend, history=scenario.history, allow_vague=allow_vague
     )
     total = time.perf_counter() - started
@@ -164,6 +169,7 @@ def run_scenarios(
     restaurant_names: Sequence[str],
     workers: int = 1,
     allow_vague: bool = False,
+    answer_fn: AnswerFn = answer_message,
 ) -> list[ScenarioResult]:
     """Run the scenarios, ``workers`` at a time. Results come back in the order given.
 
@@ -171,9 +177,9 @@ def run_scenarios(
     ``allow_vague`` runs the bot with clarifying questions on (``--ask-when-vague``).
     """
     if workers <= 1:
-        return [run_scenario(s, bot, judge, restaurant_names, allow_vague) for s in scenarios]
+        return [run_scenario(s, bot, judge, restaurant_names, allow_vague, answer_fn) for s in scenarios]
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        futures = [pool.submit(run_scenario, s, bot, judge, restaurant_names, allow_vague) for s in scenarios]
+        futures = [pool.submit(run_scenario, s, bot, judge, restaurant_names, allow_vague, answer_fn) for s in scenarios]
         return [future.result() for future in futures]
 
 
@@ -192,7 +198,7 @@ def summarize(results: Sequence[ScenarioResult]) -> dict:
 def suite_summary(results: Sequence[ScenarioResult]) -> dict:
     """The score for each test: passed and total, and the percentage. A test with no scenarios run is left out."""
     out = {}
-    for key in ("test1", "test2"):
+    for key in ("test1", "test2", "casual", "offer"):
         group = [r for r in results if r.suite == key]
         if not group:
             continue
@@ -316,7 +322,7 @@ def token_summary(results: Sequence[ScenarioResult]) -> dict:
     timed = [r.timings for r in results if r.timings and not r.error]
     if not timed:
         return {}
-    labels = ["intent", "preferences"] + [f"task:{task.key}" for task in TASKS]
+    labels = ["intent", "preferences", "generator", "critic"] + [f"task:{task.key}" for task in TASKS]
     out = {}
     for label in labels:
         rows = [t["stage_tokens"][label] for t in timed if label in t.get("stage_tokens", {})]

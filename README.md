@@ -1,6 +1,6 @@
 # Culinary Knowledge Base
 
-**Version 0.5.1.** See [Version 0.5.1](#version-051) for what changed and the measured numbers.
+**Version 0.6.0.** See [Version 0.6.0](#version-060) for what changed and the measured numbers.
 
 A restaurant and food knowledge base built in stages, following the IBM "Agentic AI and RAG" course. The project
 turns free-text restaurant descriptions and food images into structured JSON, indexes them as vectors, and
@@ -17,6 +17,28 @@ vision work. The embedding and retrieval steps run locally.
 | Fuse | Module 2, lab 3 | Text and image results ranked together, with weighted scores | `search`, and the notebook |
 | Agents | Module 3, lab 1 | Six specialized agents and six tasks that turn a user's history into recommendations | `recommend`, Python `run_recommendation_workflow`, and the notebook |
 | Chat | Module 3, lab 3 | Gradio chat app: intent, preferences, recommendations, and adding restaurants | `chat`, and the notebook |
+
+## Version 0.6.0
+
+**Status:** experimental. A second chat architecture, one generator and one critic, sits beside the router and six agents, which
+stay the default. It is not yet better on every suite: see the caveats. Full numbers in
+[docs/evaluation/generator-critic-metrics.md](docs/evaluation/generator-critic-metrics.md).
+
+### What changed in 0.6.0
+
+- **Generator + critic** (`chat --architecture generator-critic`, `eval --architecture generator-critic`). One agent writes the reply and
+  a second approves it or sends it back once with feedback. No router, intent classifier, preference extractor or specialist agents.
+  Asking questions for vague requests is built in. Median bot time fell from 13.6 s to about 5.6 s.
+- **Offer before printing a recipe** (`--offer-recipes`, off by default). Suggested dishes get one short sentence and a question; an
+  explicit request for a recipe or its steps prints it straight away.
+- **Two new eval suites**, `casual` (6) and `offer` (5), run with `eval --test casual` or `--test offer`.
+
+### Caveats
+
+- Test 1 is a little below the v0.5.2 baseline (22 / 25): the generator-critic runs scored 18 to 21, and the same code varied by three between runs.
+  Regressions: `clarification_help`, `off_topic_capital`, `database_add_recipe` (prompt gaps; the old design used fixed text).
+- With `--offer-recipes` the casual suite scored 4 / 6 on all three runs, against 5 to 6 without it.
+- Each setting was run one to three times, with an LLM judge. Test 3 is not on this branch.
 
 ## Version 0.5.1
 

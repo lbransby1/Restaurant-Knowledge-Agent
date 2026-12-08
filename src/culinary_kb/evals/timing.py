@@ -58,6 +58,10 @@ def label_for(system_msg: str) -> str:
         return "preferences"
     if "strict QA judge" in system_msg:
         return "judge"
+    if "warm, knowledgeable food expert chatting" in system_msg:  # chat.dialogue.GENERATOR_SYSTEM
+        return "generator"
+    if "editor who checks a draft reply" in system_msg:  # chat.dialogue.CRITIC_SYSTEM
+        return "critic"
     for task in TASKS:
         if agent_system_prompt(AGENTS[task.agent]) == system_msg:
             return f"task:{task.key}"
