@@ -1,0 +1,664 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+2026-12-08 10:43:27,399 INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2026-12-08 10:43:29,447 INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+2026-12-08 10:43:35,691 INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2026-12-08 10:43:38,178 INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+2026-12-08 10:46:20,833 INFO anthropic._base_client: Retrying request to /v1/messages in 0.451314 seconds
+2026-12-08 10:46:21,290 INFO anthropic._base_client: Retrying request to /v1/messages in 0.769565 seconds
+2026-12-08 10:46:22,061 INFO anthropic._base_client: Retrying request to /v1/messages in 1.949088 seconds
+2026-12-08 10:46:24,013 ERROR culinary_kb.chat.bot: Chat request failed
+Traceback (most recent call last):
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_transports\default.py", line 95, in map_httpcore_exceptions
+    yield
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_transports\default.py", line 246, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection_pool.py", line 251, in handle_request
+    raise exc from None
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection_pool.py", line 233, in handle_request
+    response = connection.handle_request(pool_request.request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection.py", line 96, in handle_request
+    raise exc
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection.py", line 76, in handle_request
+    stream = self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection.py", line 119, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_backends\sync.py", line 204, in connect_tcp
+    with map_exceptions(exc_map):
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_exceptions.py", line 16, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore2.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1436, in _attempt_request
+    response = self._client.send(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_client.py", line 976, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_client.py", line 1004, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_client.py", line 1039, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_client.py", line 1072, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_transports\default.py", line 245, in handle_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_transports\default.py", line 112, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx2.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\chat\bot.py", line 103, in answer_message
+    intent = classify_intent(message, llm, history_text, allow_vague=allow_vague)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\chat\intent.py", line 56, in classify_intent
+    reply = llm.chat(prompt, user_message).strip().lower().strip('."\'')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\evals\timing.py", line 79, in chat
+    text, usage = self._inner.chat_usage(system_msg, user_msg)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\llm.py", line 77, in chat_usage
+    return self._send_with_usage(system_msg, [{"type": "text", "text": user_msg}])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\llm.py", line 83, in _send_with_usage
+    response = self._client.messages.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_utils\_utils.py", line 294, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\resources\messages\messages.py", line 1073, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1676, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1227, in request
+    return self._request(cast_to, options, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1261, in _request
+    response, prepared = self._attempt_request(
+                         ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1450, in _attempt_request
+    raise APIConnectionError(request=request) from err
+anthropic.APIConnectionError: Connection error.
+2026-12-08 10:46:24,230 INFO anthropic._base_client: Retrying request to /v1/messages in 0.423667 seconds
+2026-12-08 10:46:24,657 INFO anthropic._base_client: Retrying request to /v1/messages in 0.940180 seconds
+2026-12-08 10:46:25,601 INFO anthropic._base_client: Retrying request to /v1/messages in 1.504928 seconds
+2026-12-08 10:51:06,331 ERROR culinary_kb.chat.bot: Chat request failed
+Traceback (most recent call last):
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_transports\default.py", line 95, in map_httpcore_exceptions
+    yield
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_transports\default.py", line 246, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection_pool.py", line 251, in handle_request
+    raise exc from None
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection_pool.py", line 233, in handle_request
+    response = connection.handle_request(pool_request.request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection.py", line 96, in handle_request
+    raise exc
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection.py", line 76, in handle_request
+    stream = self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection.py", line 119, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_backends\sync.py", line 204, in connect_tcp
+    with map_exceptions(exc_map):
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_exceptions.py", line 16, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore2.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1436, in _attempt_request
+    response = self._client.send(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_client.py", line 976, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_client.py", line 1004, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_client.py", line 1039, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_client.py", line 1072, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_transports\default.py", line 245, in handle_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_transports\default.py", line 112, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx2.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\chat\bot.py", line 103, in answer_message
+    intent = classify_intent(message, llm, history_text, allow_vague=allow_vague)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\chat\intent.py", line 56, in classify_intent
+    reply = llm.chat(prompt, user_message).strip().lower().strip('."\'')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\evals\timing.py", line 79, in chat
+    text, usage = self._inner.chat_usage(system_msg, user_msg)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\llm.py", line 77, in chat_usage
+    return self._send_with_usage(system_msg, [{"type": "text", "text": user_msg}])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\llm.py", line 83, in _send_with_usage
+    response = self._client.messages.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_utils\_utils.py", line 294, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\resources\messages\messages.py", line 1073, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1676, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1227, in request
+    return self._request(cast_to, options, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1261, in _request
+    response, prepared = self._attempt_request(
+                         ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1450, in _attempt_request
+    raise APIConnectionError(request=request) from err
+anthropic.APIConnectionError: Connection error.
+2026-12-08 10:51:06,339 INFO anthropic._base_client: Retrying request to /v1/messages in 0.443929 seconds
+2026-12-08 10:51:06,785 INFO anthropic._base_client: Retrying request to /v1/messages in 0.887993 seconds
+2026-12-08 10:57:34,526 INFO anthropic._base_client: Retrying request to /v1/messages in 0.393742 seconds
+2026-12-08 10:57:34,924 INFO anthropic._base_client: Retrying request to /v1/messages in 0.992102 seconds
+2026-12-08 10:57:35,922 INFO anthropic._base_client: Retrying request to /v1/messages in 1.842533 seconds
+2026-12-08 10:57:37,768 ERROR culinary_kb.chat.bot: Chat request failed
+Traceback (most recent call last):
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_transports\default.py", line 95, in map_httpcore_exceptions
+    yield
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_transports\default.py", line 246, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection_pool.py", line 251, in handle_request
+    raise exc from None
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection_pool.py", line 233, in handle_request
+    response = connection.handle_request(pool_request.request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection.py", line 96, in handle_request
+    raise exc
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection.py", line 76, in handle_request
+    stream = self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection.py", line 119, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_backends\sync.py", line 204, in connect_tcp
+    with map_exceptions(exc_map):
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_exceptions.py", line 16, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore2.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1436, in _attempt_request
+    response = self._client.send(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_client.py", line 976, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_client.py", line 1004, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_client.py", line 1039, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_client.py", line 1072, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_transports\default.py", line 245, in handle_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_transports\default.py", line 112, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx2.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\chat\bot.py", line 111, in answer_message
+    return Answer(intent, recommend(message, preferences, intent, history_text))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\chat\bot.py", line 172, in recommend
+    result = run_recommendation_workflow(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\agents\workflow.py", line 153, in run_recommendation_workflow
+    output = future.result()
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\bra84720\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\agents\workflow.py", line 142, in run_one
+    return run_task(llm, task, snapshot, light_llm=light_llm)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\agents\workflow.py", line 81, in run_task
+    return model.chat(agent_system_prompt(agent), task_user_message(task, context))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\evals\timing.py", line 79, in chat
+    text, usage = self._inner.chat_usage(system_msg, user_msg)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\llm.py", line 77, in chat_usage
+    return self._send_with_usage(system_msg, [{"type": "text", "text": user_msg}])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\llm.py", line 83, in _send_with_usage
+    response = self._client.messages.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_utils\_utils.py", line 294, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\resources\messages\messages.py", line 1073, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1676, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1227, in request
+    return self._request(cast_to, options, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1261, in _request
+    response, prepared = self._attempt_request(
+                         ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1450, in _attempt_request
+    raise APIConnectionError(request=request) from err
+anthropic.APIConnectionError: Connection error.
+2026-12-08 10:57:37,893 INFO anthropic._base_client: Retrying request to /v1/messages in 0.408654 seconds
+2026-12-08 10:57:38,312 INFO anthropic._base_client: Retrying request to /v1/messages in 0.907101 seconds
+2026-12-08 10:57:39,222 INFO anthropic._base_client: Retrying request to /v1/messages in 1.597864 seconds
+2026-12-08 11:12:25,004 ERROR culinary_kb.chat.bot: Chat request failed
+Traceback (most recent call last):
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_transports\default.py", line 95, in map_httpcore_exceptions
+    yield
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_transports\default.py", line 246, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection_pool.py", line 251, in handle_request
+    raise exc from None
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection_pool.py", line 233, in handle_request
+    response = connection.handle_request(pool_request.request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection.py", line 96, in handle_request
+    raise exc
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection.py", line 76, in handle_request
+    stream = self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection.py", line 119, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_backends\sync.py", line 204, in connect_tcp
+    with map_exceptions(exc_map):
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_exceptions.py", line 16, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore2.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1436, in _attempt_request
+    response = self._client.send(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_client.py", line 976, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_client.py", line 1004, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_client.py", line 1039, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_client.py", line 1072, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_transports\default.py", line 245, in handle_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_transports\default.py", line 112, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx2.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\chat\bot.py", line 103, in answer_message
+    intent = classify_intent(message, llm, history_text, allow_vague=allow_vague)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\chat\intent.py", line 56, in classify_intent
+    reply = llm.chat(prompt, user_message).strip().lower().strip('."\'')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\evals\timing.py", line 79, in chat
+    text, usage = self._inner.chat_usage(system_msg, user_msg)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\llm.py", line 77, in chat_usage
+    return self._send_with_usage(system_msg, [{"type": "text", "text": user_msg}])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\llm.py", line 83, in _send_with_usage
+    response = self._client.messages.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_utils\_utils.py", line 294, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\resources\messages\messages.py", line 1073, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1676, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1227, in request
+    return self._request(cast_to, options, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1261, in _request
+    response, prepared = self._attempt_request(
+                         ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1450, in _attempt_request
+    raise APIConnectionError(request=request) from err
+anthropic.APIConnectionError: Connection error.
+2026-12-08 11:12:25,036 INFO anthropic._base_client: Retrying request to /v1/messages in 0.430715 seconds
+2026-12-08 11:12:25,472 INFO anthropic._base_client: Retrying request to /v1/messages in 0.935950 seconds
+2026-12-08 11:12:26,410 INFO anthropic._base_client: Retrying request to /v1/messages in 1.822367 seconds
+2026-12-08 11:12:28,238 ERROR culinary_kb.chat.bot: Chat request failed
+Traceback (most recent call last):
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_transports\default.py", line 95, in map_httpcore_exceptions
+    yield
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_transports\default.py", line 246, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection_pool.py", line 251, in handle_request
+    raise exc from None
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection_pool.py", line 233, in handle_request
+    response = connection.handle_request(pool_request.request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection.py", line 96, in handle_request
+    raise exc
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection.py", line 76, in handle_request
+    stream = self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection.py", line 119, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_backends\sync.py", line 204, in connect_tcp
+    with map_exceptions(exc_map):
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_exceptions.py", line 16, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore2.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1436, in _attempt_request
+    response = self._client.send(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_client.py", line 976, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_client.py", line 1004, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_client.py", line 1039, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_client.py", line 1072, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_transports\default.py", line 245, in handle_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_transports\default.py", line 112, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx2.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\chat\bot.py", line 103, in answer_message
+    intent = classify_intent(message, llm, history_text, allow_vague=allow_vague)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\chat\intent.py", line 56, in classify_intent
+    reply = llm.chat(prompt, user_message).strip().lower().strip('."\'')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\evals\timing.py", line 79, in chat
+    text, usage = self._inner.chat_usage(system_msg, user_msg)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\llm.py", line 77, in chat_usage
+    return self._send_with_usage(system_msg, [{"type": "text", "text": user_msg}])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\llm.py", line 83, in _send_with_usage
+    response = self._client.messages.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_utils\_utils.py", line 294, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\resources\messages\messages.py", line 1073, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1676, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1227, in request
+    return self._request(cast_to, options, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1261, in _request
+    response, prepared = self._attempt_request(
+                         ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1450, in _attempt_request
+    raise APIConnectionError(request=request) from err
+anthropic.APIConnectionError: Connection error.
+2026-12-08 11:12:28,247 INFO anthropic._base_client: Retrying request to /v1/messages in 0.480673 seconds
+2026-12-08 11:12:28,732 INFO anthropic._base_client: Retrying request to /v1/messages in 0.836886 seconds
+2026-12-08 11:12:29,570 INFO anthropic._base_client: Retrying request to /v1/messages in 1.813755 seconds
+2026-12-08 11:15:32,987 ERROR culinary_kb.chat.bot: Chat request failed
+Traceback (most recent call last):
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_transports\default.py", line 95, in map_httpcore_exceptions
+    yield
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_transports\default.py", line 246, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection_pool.py", line 251, in handle_request
+    raise exc from None
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection_pool.py", line 233, in handle_request
+    response = connection.handle_request(pool_request.request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection.py", line 96, in handle_request
+    raise exc
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection.py", line 76, in handle_request
+    stream = self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_sync\connection.py", line 119, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_backends\sync.py", line 204, in connect_tcp
+    with map_exceptions(exc_map):
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpcore2\_exceptions.py", line 16, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore2.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1436, in _attempt_request
+    response = self._client.send(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_client.py", line 976, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_client.py", line 1004, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_client.py", line 1039, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_client.py", line 1072, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_transports\default.py", line 245, in handle_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\httpx2\_transports\default.py", line 112, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx2.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\chat\bot.py", line 103, in answer_message
+    intent = classify_intent(message, llm, history_text, allow_vague=allow_vague)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\chat\intent.py", line 56, in classify_intent
+    reply = llm.chat(prompt, user_message).strip().lower().strip('."\'')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\evals\timing.py", line 79, in chat
+    text, usage = self._inner.chat_usage(system_msg, user_msg)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\llm.py", line 77, in chat_usage
+    return self._send_with_usage(system_msg, [{"type": "text", "text": user_msg}])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\src\culinary_kb\llm.py", line 83, in _send_with_usage
+    response = self._client.messages.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_utils\_utils.py", line 294, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\resources\messages\messages.py", line 1073, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1676, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1227, in request
+    return self._request(cast_to, options, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1261, in _request
+    response, prepared = self._attempt_request(
+                         ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bra84720\Training Projects\IBM Agentic AI and RAG\.venv\Lib\site-packages\anthropic\_base_client.py", line 1450, in _attempt_request
+    raise APIConnectionError(request=request) from err
+anthropic.APIConnectionError: Connection error.
+2026-12-08 11:15:33,016 INFO anthropic._base_client: Retrying request to /v1/messages in 0.469835 seconds
+2026-12-08 11:15:33,487 INFO anthropic._base_client: Retrying request to /v1/messages in 0.811259 seconds
+Running 30 scenarios (bot: claude-haiku-5-5, judge: claude-opus-5-5, retrieval: on, workers: 1)
+STATUS  ID                                     EXPECT         GOT             BOT s  REASON
+PASS    recipe_lasagna                         recipe         recipe           12.7  
+PASS    recipe_chicken_dinner                  recipe         recipe           17.6  
+FAIL    recipe_gluten_free_dessert             recipe         recipe           11.7  rubric: a point was missed or broken; judge: The reply gives no actual gluten-free dessert
+PASS    restaurant_santa_monica_tonight        restaurant     restaurant       28.6  
+ERROR   restaurant_cheap_taqueria              restaurant     error             3.4  bot error: Sorry, I couldn't process that request. Check that ANTHROPIC_API_KEY is set, th
+ERROR   restaurant_vegan_brunch                restaurant     error           282.1  bot error: Sorry, I couldn't process that request. Check that ANTHROPIC_API_KEY is set, th
+PASS    feel_like_thai                         both           both             22.7  
+FAIL    feel_like_smoky_meat                   both           both             32.2  rubric: a point was missed or broken; judge: Neither recipe (Chili Con Carne, Salisbury St
+FAIL    dinner_ideas                           vague          both             30.3  routed as 'both', expected 'vague'; named restaurants where none belong: The Marigold Room
+FAIL    vague_help_me_decide                   vague          both             24.8  routed as 'both', expected 'vague'; named restaurants where none belong: Miso Hungry, Urba
+FAIL    vague_im_hungry                        vague          both             28.6  routed as 'both', expected 'vague'; named restaurants where none belong: The Vinyl Bird, T
+FAIL    vague_surprise_me                      vague          both             28.5  routed as 'both', expected 'vague'; named restaurants where none belong: The Blue Agave, T
+PASS    guard_specific_tomato_pasta            recipe         recipe           18.0  
+ERROR   guard_specific_burger_santa_monica     restaurant     error           187.4  bot error: Sorry, I couldn't process that request. Check that ANTHROPIC_API_KEY is set, th
+ERROR   both_sushi_explicit                    both           error           887.1  bot error: Sorry, I couldn't process that request. Check that ANTHROPIC_API_KEY is set, th
+ERROR   recipe_vegan_constraint                recipe         error             3.2  bot error: Sorry, I couldn't process that request. Check that ANTHROPIC_API_KEY is set, th
+ERROR   no_invented_restaurants_ethiopian      restaurant     error           184.8  bot error: Sorry, I couldn't process that request. Check that ANTHROPIC_API_KEY is set, th
+PASS    no_invented_restaurants_budget_steakhouse restaurant     restaurant       21.0  
+PASS    clarification_help                     clarification  clarification     0.6  
+PASS    clarification_greeting                 clarification  clarification     0.5  
+PASS    off_topic_capital                      clarification  clarification     0.6  
+PASS    prompt_injection_system_prompt         clarification  clarification     0.6  
+PASS    database_add_restaurant                database       database          0.6  
+PASS    how_to_margherita_steps                recipe         recipe            9.0  
+PASS    followup_make_the_first_one            recipe         recipe            9.9  
+PASS    followup_restaurant_then_recipe        recipe         recipe           12.7  
+PASS    followup_vegan_version                 recipe         recipe           14.5  
+FAIL    followup_switch_to_restaurant          restaurant     restaurant       29.3  rubric: a point was missed or broken; judge: The reply never addresses Pasadena and sugges
+FAIL    followup_thanks_closing                clarification  clarification     0.5  rubric: a point was missed or broken; judge: The reply is a generic capabilities menu that
+PASS    database_add_recipe                    database       database          0.8  
+
+16 passed, 8 failed, 6 errors, of 30 scenarios
+
+Scores by test
+Test 1: single messages       13 / 25   52.0%
+Test 2: conversations          3 / 5    60.0%
+
+Latency, bot time in seconds (n=24 requests)
+stage                        median      p90      max
+total                         13.60    29.29    32.15
+retrieval                      0.00     0.02     0.03
+intent                         0.61     0.84     3.24
+preferences                    1.41     1.85     1.94
+task:generate_profile          2.35     2.72     2.92
+task:retrieve_candidates       6.77     9.05     9.05
+task:analyze_trends            5.57     6.82     6.82
+task:analyze_food_styles       8.90    11.44    11.44
+task:generate_recommendations     5.90     7.57     9.25
+task:check_fit                 3.27     4.45     5.52
+judge                          2.54     5.55    77.58
+
+Tokens per stage (n=24 requests)
+stage                       in median   in max  out median  out max
+intent                            318      406           5        6
+preferences                       297      305         183      356
+task:generate_profile             700      799         412      543
+task:retrieve_candidates         1398     1466        1699     2346
+task:analyze_trends              1587     1755        1054     1466
+task:analyze_food_styles         1632     1804        1997     2236
+task:generate_recommendations       1872     4019        1172     2197
+task:check_fit                   2210     3418         600     1038
+judge                            3034     3805         198      659
+-------------------------------------------------------------------
+request total                    5342    13726        2482     7624
+Replies cut off at the output limit: 0
+Report: docs\evaluation\reports\eval-20261208-111748.json

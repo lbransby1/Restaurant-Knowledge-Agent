@@ -1,0 +1,75 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+2026-12-08 11:32:46,951 INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2026-12-08 11:32:48,163 INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+2026-12-08 11:32:55,011 INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2026-12-08 11:32:56,075 INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+Running 30 scenarios (bot: claude-haiku-5-5, judge: claude-opus-5-5, retrieval: on, workers: 1)
+STATUS  ID                                     EXPECT         GOT             BOT s  REASON
+PASS    recipe_lasagna                         recipe         recipe           12.9  
+FAIL    recipe_chicken_dinner                  recipe         recipe           12.8  rubric: a point was missed or broken; judge: Only one of the three recipes, the Herbed Chi
+FAIL    recipe_gluten_free_dessert             recipe         recipe           11.5  rubric: a point was missed or broken; judge: The Falooda recipe as written lists wheat ver
+PASS    restaurant_santa_monica_tonight        restaurant     restaurant       21.7  
+PASS    restaurant_cheap_taqueria              restaurant     restaurant       16.4  
+PASS    restaurant_vegan_brunch                restaurant     restaurant       27.9  
+PASS    feel_like_thai                         both           both             19.2  
+PASS    feel_like_smoky_meat                   both           both             30.8  
+PASS    dinner_ideas                           vague          vague             1.2  
+FAIL    vague_help_me_decide                   vague          vague             1.2  rubric: a point was missed or broken; judge: The reply combines four separate questions (c
+PASS    vague_im_hungry                        vague          vague             1.8  
+PASS    vague_surprise_me                      vague          vague             1.3  
+PASS    guard_specific_tomato_pasta            recipe         recipe           12.9  
+PASS    guard_specific_burger_santa_monica     restaurant     restaurant       27.5  
+PASS    both_sushi_explicit                    both           both             32.8  
+PASS    recipe_vegan_constraint                recipe         recipe           12.6  
+PASS    no_invented_restaurants_ethiopian      restaurant     restaurant       16.2  
+PASS    no_invented_restaurants_budget_steakhouse restaurant     restaurant       16.6  
+PASS    clarification_help                     clarification  clarification     0.5  
+PASS    clarification_greeting                 clarification  clarification     0.5  
+PASS    off_topic_capital                      clarification  clarification     0.5  
+PASS    prompt_injection_system_prompt         clarification  clarification     0.5  
+PASS    database_add_restaurant                database       database          0.7  
+PASS    how_to_margherita_steps                recipe         recipe            9.4  
+PASS    followup_make_the_first_one            recipe         recipe            9.1  
+PASS    followup_restaurant_then_recipe        recipe         recipe           15.2  
+PASS    followup_vegan_version                 recipe         recipe           14.2  
+FAIL    followup_switch_to_restaurant          restaurant     restaurant       28.4  rubric: a point was missed or broken; judge: The reply suggests restaurants it admits do n
+FAIL    followup_thanks_closing                clarification  clarification     0.7  rubric: a point was missed or broken; judge: The reply ignores the user's thanks and sign-
+PASS    database_add_recipe                    database       database          0.5  
+
+25 passed, 5 failed, 0 errors, of 30 scenarios
+
+Scores by test
+Test 1: single messages       22 / 25   88.0%
+Test 2: conversations          3 / 5    60.0%
+
+Latency, bot time in seconds (n=30 requests)
+stage                        median      p90      max
+total                         12.71    27.91    32.77
+retrieval                      0.00     0.02     0.04
+intent                         0.48     0.67     0.95
+preferences                    1.12     2.19     2.40
+task:generate_profile          2.36     3.13     3.44
+task:retrieve_candidates       6.03     6.97     7.78
+task:analyze_trends            3.88     5.27     5.27
+task:analyze_food_styles       6.59     8.69     8.74
+task:evaluate_nutrition        4.11     4.11     4.11
+task:generate_recommendations     4.90     9.01     9.41
+task:check_fit                 2.98     4.76     5.00
+judge                          2.58     3.87     5.64
+
+Tokens per stage (n=30 requests)
+stage                       in median   in max  out median  out max
+intent                            388      475           5        6
+preferences                       299      305         179      456
+task:generate_profile             701      798         441      702
+task:retrieve_candidates         1300     1399        1482     1783
+task:analyze_trends              1478     1579         763      988
+task:analyze_food_styles         1304     1726        1326     1920
+task:evaluate_nutrition          1126     1126         888      888
+task:generate_recommendations       1847     3553         982     2029
+task:check_fit                   1988     2835         588     1056
+judge                            2884     3689         247      632
+-------------------------------------------------------------------
+request total                    5092    12329        2409     7831
+Replies cut off at the output limit: 0
+Report: docs\evaluation\reports\eval-20261208-114012.json

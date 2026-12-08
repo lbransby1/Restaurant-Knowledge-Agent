@@ -133,6 +133,20 @@ AGENTS: dict[str, AgentSpec] = {
                 "and recipes."
             ),
         ),
+        AgentSpec(
+        key="fit_reviewer",
+        role="Request Fit Reviewer",
+        goal=(
+            "Check what the user asked for against the suggestions, and tell the user plainly where they fall short and how "
+            "each one differs from the request. You speak to the user directly and never describe your own review."
+        ),
+        backstory=(
+            "You are a careful editor who checks that an answer really does what the person asked. You read the request "
+            "for every condition it sets (cuisine, price, dietary needs, cooking time, number of items, occasion), and you "
+            "check each suggestion against those conditions using the facts you are given. You never invent a fact that "
+            "isn't in the candidates, and you are brief."
+        ),
+        ),
     )
 }
 
@@ -144,11 +158,15 @@ TASKS: tuple[TaskSpec, ...] = (
         description=(
             "Analyze the user's restaurant visit history and social media posts to create a short profile. Extract: "
             "favorite cuisines; dietary restrictions; preferred dining occasions; price sensitivity; adventurousness; "
-            "flavor preferences; and dining frequency. Give one short example from the history for each insight."
+            "flavor preferences; and dining frequency. Give one short example from the history for each insight. "
+            "Use only what the history or posts show. A chat request is not a history: a dish someone asks about, or a "
+            "dietary need they mention, is not a stated preference unless they say it is theirs. If there is no history, "
+            "leave each field null and say the profile is based on one message."
         ),
         expected_output=(
             "A compact JSON profile with keys: favorite_cuisines, dietary_restrictions, dining_occasions, price_range, "
-            "adventurousness_score (1-10), flavor_preferences, dining_frequency. Then a summary of at most two sentences."
+            "adventurousness_score (1-10 or null), flavor_preferences, dining_frequency. Use null for any field with no "
+            "evidence. Then a summary of at most two sentences."
         ),
         inputs=("user_data",),
     ),
@@ -209,11 +227,16 @@ TASKS: tuple[TaskSpec, ...] = (
         description=(
             "Reply to the user's latest message as a warm, knowledgeable food expert talking to them directly. "
             "Answer what they asked first. Use the conversation so far to understand follow-up questions, such as "
-            "'how do I make the first one?'. If the user asks how to make a dish, or asks for the steps, give the full "
-            "recipe for it: every ingredient with its amount, then the method as numbered steps. Copy the ingredients "
-            "and steps from the candidate recipes when one fits, and don't shorten them. Otherwise, suggest up to three "
+            "'how do I make the first one?'. If the user asks for a recipe, asks how to make a dish, or asks for the steps, "
+            "give the full recipe for it: every ingredient with its amount, then the method as numbered steps. Copy the "
+            "ingredients and steps from the candidate recipes when one fits, and don't shorten them. If no candidate recipe "
+            "matches what the user asked for, say so in one plain sentence before offering the closest one. Never say a "
+            "recipe has a quality the user asked for (such as smoky, or gluten-free) unless its ingredients or method show "
+            "it; if it might not, say what to change. Otherwise, suggest up to three "
             "recipes and up to three restaurants, each with one or two sentences on why it fits the user. "
-            "Don't describe your process, the database, the index, or any missing data unless the user needs to know."
+            "Name a restaurant only if it appears in the retrieved restaurants list. Never name a restaurant from your own "
+            "knowledge. If no restaurant in that list matches what the user asked for, say so in one plain sentence, then "
+            "offer the closest restaurants from the list and say how they differ. Don't describe your process or the index."
         ),
         expected_output=(
             "A conversational reply in plain prose, with simple lists where they help. Use headings only if the reply "
@@ -227,6 +250,28 @@ TASKS: tuple[TaskSpec, ...] = (
             "analyze_food_styles",
             "evaluate_nutrition",
         ),
+    ),
+    TaskSpec(
+        key="check_fit",
+        agent="fit_reviewer",
+        description=(
+            "Compare the user's request with the suggestions in the draft reply. The request is at the top of the user data: "
+            "the message, the extracted preferences, and any conversation so far. List each condition the request sets: "
+            "cuisine, price, dietary needs, cooking time, number of items, and occasion. Decide whether the suggestions meet "
+            "all of them. Write the note as the assistant talking to the user, in plain second-person language. Say what "
+            "they asked for that couldn't be met, and for each suggestion that falls short, how it differs, using only facts "
+            "from the candidate restaurants and recipes (for example: 'It takes 45 minutes, longer than the 30 you asked "
+            "for.'). Never mention the draft, the candidates, the index, the database, a review, or missing data. If you need "
+            "to name the source, say 'our recipes' or 'our restaurants'. Mention only suggestions that appear in the draft. "
+            "Keep the note to two sentences at most: name the gap and the closest match. Don't repeat the descriptions, "
+            "times or ingredients the reply already gives. Don't greet the user and don't repeat any recipe."
+        ),
+        expected_output=(
+            'Only a JSON object, with no other text: {"match": "exact" or "partial" or "none", "note": "..."}. Use "exact" '
+            'when every condition is met, and then the note is an empty string. Otherwise the note is one to three sentences '
+            "that name what wasn't met and how each suggestion differs. No greeting and no recipe text."
+        ),
+        inputs=("user_data", "generate_recommendations"),  # the workflow adds the recipes and candidates it reads
     ),
 )
 

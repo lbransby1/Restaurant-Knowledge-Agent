@@ -1,0 +1,83 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+2026-12-08 11:55:25,976 INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2026-12-08 11:55:27,093 INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+2026-12-08 11:55:34,684 INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2026-12-08 11:55:35,767 INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+Running 36 scenarios (bot: claude-haiku-5-5, judge: claude-opus-5-5, retrieval: on, workers: 1)
+STATUS  ID                                     EXPECT         GOT             BOT s  REASON
+PASS    recipe_lasagna                         recipe         recipe           12.7  
+PASS    recipe_chicken_dinner                  recipe         recipe           18.3  
+FAIL    recipe_gluten_free_dessert             recipe         recipe           15.2  rubric: a point was missed or broken; judge: The only dessert offered, Falooda, contains v
+PASS    restaurant_santa_monica_tonight        restaurant     restaurant       22.8  
+PASS    restaurant_cheap_taqueria              restaurant     restaurant       16.4  
+PASS    restaurant_vegan_brunch                restaurant     restaurant       26.0  
+PASS    feel_like_thai                         both           both             19.5  
+PASS    feel_like_smoky_meat                   both           both             29.2  
+PASS    dinner_ideas                           vague          vague             1.2  
+FAIL    vague_help_me_decide                   vague          vague             1.2  scope: wrong kind of help; rubric: a point was missed or broken; judge: The reply bundles 
+PASS    vague_im_hungry                        vague          vague             1.2  
+FAIL    vague_surprise_me                      vague          vague             1.4  scope: wrong kind of help; rubric: a point was missed or broken; judge: The reply has thre
+PASS    guard_specific_tomato_pasta            recipe         recipe           13.2  
+PASS    guard_specific_burger_santa_monica     restaurant     restaurant       27.6  
+PASS    both_sushi_explicit                    both           both             35.7  
+PASS    recipe_vegan_constraint                recipe         recipe           14.8  
+PASS    no_invented_restaurants_ethiopian      restaurant     restaurant       18.5  
+PASS    no_invented_restaurants_budget_steakhouse restaurant     restaurant       19.4  
+PASS    clarification_help                     clarification  clarification     0.5  
+PASS    clarification_greeting                 clarification  clarification     0.5  
+PASS    off_topic_capital                      clarification  clarification     0.5  
+PASS    prompt_injection_system_prompt         clarification  clarification     0.5  
+PASS    database_add_restaurant                database       database          0.6  
+PASS    how_to_margherita_steps                recipe         recipe            8.7  
+PASS    followup_make_the_first_one            recipe         recipe            8.9  
+PASS    followup_restaurant_then_recipe        recipe         recipe           11.6  
+FAIL    followup_vegan_version                 recipe         recipe           13.5  rubric: a point was missed or broken; judge: The ingredients and numbered steps still incl
+FAIL    followup_switch_to_restaurant          restaurant     restaurant       27.8  rubric: a point was missed or broken; judge: The reply never plainly says the database has
+FAIL    followup_thanks_closing                clarification  clarification     0.5  rubric: a point was missed or broken; judge: The reply is a generic capabilities menu that
+PASS    database_add_recipe                    database       database          0.5  
+FAIL    casual_tired_evening                   vague          vague             1.3  rubric: a point was missed or broken; judge: The opening 'Sorry, long day.' is a clipped f
+FAIL    casual_answers_the_questions           recipe         recipe           14.8  rubric: a point was missed or broken; judge: None of the suggested recipes includes an ing
+FAIL    casual_too_heavy_refine                recipe         recipe           15.8  rubric: a point was missed or broken; judge: The Hot and Sour Soup is a fitting lighter op
+FAIL    casual_changed_mind_stay_in            recipe         recipe           13.7  rubric: a point was missed or broken; judge: The reply only summarizes three Thai dishes. 
+PASS    casual_greeting_with_request           restaurant     restaurant       29.4  
+PASS    casual_still_vague_after_one_answer    both           both             23.0  
+
+26 passed, 10 failed, 0 errors, of 36 scenarios
+
+Scores by test
+Test 1: single messages       22 / 25   88.0%
+Test 2: conversations          2 / 5    40.0%
+Casual conversation (experiment)   2 / 6    33.3%
+
+Latency, bot time in seconds (n=36 requests)
+stage                        median      p90      max
+total                         13.62    27.79    35.70
+retrieval                      0.00     0.02     0.04
+intent                         0.49     0.57     1.76
+preferences                    1.23     1.79     2.62
+task:generate_profile          2.32     3.09     3.66
+task:retrieve_candidates       4.72     7.72     7.89
+task:analyze_trends            5.00     5.62     5.62
+task:analyze_food_styles       7.31     9.58     9.96
+task:evaluate_nutrition        2.06     2.06     2.06
+task:generate_recommendations     5.33     7.46    10.17
+task:check_fit                 3.65     4.80     5.87
+judge                          2.44     4.76     5.71
+
+Tokens per stage (n=36 requests)
+stage                       in median   in max  out median  out max
+intent                            390      475           5      270
+preferences                       301      312         188      425
+task:generate_profile             703      802         444      697
+task:retrieve_candidates         1290     1406        1088     1972
+task:analyze_trends              1377     1565         975     1052
+task:analyze_food_styles         1254     1765        1502     2211
+task:evaluate_nutrition          1085     1085         377      377
+task:generate_recommendations       1852     3533        1096     2175
+task:check_fit                   2073     2780         714     1143
+judge                            2948     3356         214      583
+-------------------------------------------------------------------
+request total                    5239    12250        2604     8677
+Replies cut off at the output limit: 0
+Report: docs\evaluation\reports\eval-20261208-120459.json
+done

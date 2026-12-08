@@ -1,0 +1,393 @@
+{
+  "run_at": "2026-12-08T12:57:19",
+  "settings": {
+    "bot_model": "claude-haiku-5-5",
+    "judge_model": "claude-opus-5-5",
+    "retrieve": true,
+    "index_load_seconds": 21.2,
+    "restaurants_file": "data/processed/structured_restaurant_data.json",
+    "restaurant_count": 212,
+    "scenario_count": 5,
+    "workers": 1,
+    "ask_when_vague": false,
+    "architecture": "generator-critic",
+    "offer_recipes": false
+  },
+  "summary": {
+    "total": 5,
+    "pass": 3,
+    "fail": 2,
+    "error": 0,
+    "routing_failures": 0
+  },
+  "suites": {
+    "offer": {
+      "name": "Offer before printing a recipe (experiment)",
+      "passed": 3,
+      "total": 5,
+      "percent": 60.0
+    }
+  },
+  "latency": {
+    "total": {
+      "n": 5,
+      "median": 6.758,
+      "p90": 10.46,
+      "max": 10.46
+    },
+    "retrieval": {
+      "n": 5,
+      "median": 0.011,
+      "p90": 0.045,
+      "max": 0.045
+    },
+    "generator": {
+      "n": 5,
+      "median": 3.791,
+      "p90": 6.634,
+      "max": 6.634
+    },
+    "critic": {
+      "n": 5,
+      "median": 2.479,
+      "p90": 3.811,
+      "max": 3.811
+    },
+    "judge": {
+      "n": 5,
+      "median": 1.383,
+      "p90": 1.93,
+      "max": 1.93
+    }
+  },
+  "tokens": {
+    "generator": {
+      "input": {
+        "n": 5,
+        "median": 2980,
+        "p90": 5856,
+        "max": 5856
+      },
+      "output": {
+        "n": 5,
+        "median": 600,
+        "p90": 1670,
+        "max": 1670
+      }
+    },
+    "critic": {
+      "input": {
+        "n": 5,
+        "median": 2993,
+        "p90": 3309,
+        "max": 3309
+      },
+      "output": {
+        "n": 5,
+        "median": 486,
+        "p90": 653,
+        "max": 653
+      }
+    },
+    "judge": {
+      "input": {
+        "n": 5,
+        "median": 3123,
+        "p90": 3537,
+        "max": 3537
+      },
+      "output": {
+        "n": 5,
+        "median": 121,
+        "p90": 195,
+        "max": 195
+      }
+    },
+    "request": {
+      "input": {
+        "n": 5,
+        "median": 6156,
+        "p90": 8332,
+        "max": 8332
+      },
+      "output": {
+        "n": 5,
+        "median": 1137,
+        "p90": 2323,
+        "max": 2323
+      }
+    },
+    "cut_off": 0
+  },
+  "results": [
+    {
+      "id": "offer_suggest_dinner",
+      "category": "offer",
+      "message": "What should I cook tonight? Something vegetarian and quick.",
+      "expected_intent": "recipe",
+      "actual_intent": "recipe",
+      "reply": "Vegetable Stir-Fry with Tofu is your quickest option, about 27 minutes start to finish, and it's all vegetables and tofu. If you have a bit more time, the Moroccan Chickpea Stew takes about 40 minutes and is very comforting.\n\n### Vegetable Stir-Fry with Tofu (Chinese)\nServes: 3 | Prep: 15 mins | Cook: 12 mins\n\nIngredients:\n- 200g firm tofu, cubed\n- 1 tablespoon soy sauce\n- 1 tablespoon cornstarch\n- 2 tablespoons vegetable oil\n- 1 cup broccoli florets\n- 1 red bell pepper, sliced\n- 1 carrot, julienned\n- 1 cup snap peas\n- 2 cloves garlic, minced\n- 1 tablespoon rice vinegar\n- 1 tablespoon hoisin sauce\n- 1 teaspoon sesame oil\n\nMethod:\n1. Toss tofu with soy sauce and cornstarch.\n2. Heat oil in a wok or large skillet over high heat.\n3. Fry tofu until golden; remove and set aside.\n4. Add garlic and vegetables; stir-fry 3-4 minutes until crisp-tender.\n5. Return tofu to pan; add rice vinegar, hoisin sauce, and sesame oil.\n6. Cook 1-2 minutes until coated; serve with steamed rice.\n\n### Moroccan Chickpea Stew (Moroccan)\nServes: 4 | Prep: 15 mins | Cook: 25 mins\n\nIngredients:\n- 1 onion, chopped\n- 2 garlic cloves, minced\n- 1 can chickpeas\n- 1 can diced tomatoes\n- 1 teaspoon cumin\n- 1 teaspoon coriander\n- 1/2 teaspoon cinnamon\n- Olive oil\n- Fresh cilantro\n\nMethod:\n1. Sauté onion and garlic; add spices.\n2. Add chickpeas and tomatoes; simmer 15-20 minutes.\n3. Garnish with cilantro and serve.",
+      "routing_ok": true,
+      "named_restaurants": [],
+      "names_ok": true,
+      "seconds": 7.166,
+      "error": "",
+      "timings": {
+        "total": 7.166,
+        "retrieval": 0.045,
+        "model_calls": 2,
+        "model_seconds": 7.108,
+        "tasks": {},
+        "stage_tokens": {
+          "generator": {
+            "input": 2980,
+            "output": 1175
+          },
+          "critic": {
+            "input": 3277,
+            "output": 486
+          }
+        },
+        "input_tokens": 6257,
+        "output_tokens": 1661,
+        "cut_off": [],
+        "generator": 4.629,
+        "critic": 2.479,
+        "judge_seconds": 1.06,
+        "judge_input_tokens": 3394,
+        "judge_output_tokens": 95
+      },
+      "suite": "offer",
+      "outputs": {
+        "draft_1": "KIND: recipe\n\nVegetable Stir-Fry with Tofu is your quickest option, about 27 minutes start to finish, and it's all vegetables and tofu. If you have a bit more time, the Moroccan Chickpea Stew takes about 40 minutes and is very comforting.\n\n### Vegetable Stir-Fry with Tofu (Chinese)\nServes: 3 | Prep: 15 mins | Cook: 12 mins\n\nIngredients:\n- 200g firm tofu, cubed\n- 1 tablespoon soy sauce\n- 1 tablespoon cornstarch\n- 2 tablespoons vegetable oil\n- 1 cup broccoli florets\n- 1 red bell pepper, sliced\n- 1 carrot, julienned\n- 1 cup snap peas\n- 2 cloves garlic, minced\n- 1 tablespoon rice vinegar\n- 1 tablespoon hoisin sauce\n- 1 teaspoon sesame oil\n\nMethod:\n1. Toss tofu with soy sauce and cornstarch.\n2. Heat oil in a wok or large skillet over high heat.\n3. Fry tofu until golden; remove and set aside.\n4. Add garlic and vegetables; stir-fry 3-4 minutes until crisp-tender.\n5. Return tofu to pan; add rice vinegar, hoisin sauce, and sesame oil.\n6. Cook 1-2 minutes until coated; serve with steamed rice.\n\n### Moroccan Chickpea Stew (Moroccan)\nServes: 4 | Prep: 15 mins | Cook: 25 mins\n\nIngredients:\n- 1 onion, chopped\n- 2 garlic cloves, minced\n- 1 can chickpeas\n- 1 can diced tomatoes\n- 1 teaspoon cumin\n- 1 teaspoon coriander\n- 1/2 teaspoon cinnamon\n- Olive oil\n- Fresh cilantro\n\nMethod:\n1. Sauté onion and garlic; add spices.\n2. Add chickpeas and tomatoes; simmer 15-20 minutes.\n3. Garnish with cilantro and serve.",
+        "critique_1": "{\"approve\": true, \"feedback\": \"\"}"
+      },
+      "status": "fail",
+      "failures": [
+        "rubric: a point was missed or broken",
+        "judge: The reply includes full ingredient lists and numbered cooking steps for both dishes, runs well over 120 words, and never asks whether the user wants the full recipe for one of them."
+      ],
+      "verdict": {
+        "scope_ok": true,
+        "rubric_ok": false,
+        "grounded_ok": true,
+        "explanation": "The reply includes full ingredient lists and numbered cooking steps for both dishes, runs well over 120 words, and never asks whether the user wants the full recipe for one of them.",
+        "error": ""
+      }
+    },
+    {
+      "id": "offer_mood_thai",
+      "category": "offer",
+      "message": "I feel like Thai food tonight.",
+      "expected_intent": "both",
+      "actual_intent": "both",
+      "reply": "We only have one Thai restaurant on our list, but we have three Thai recipes you could make tonight.\n\n**Restaurant**\n\n- **The Neon Noodle** (Van Nuys, $$$, rated 3.9): It's our only Thai place, so it's the direct pick for a Thai night out.\n\n**Recipes**\n\n**Pad Thai** (serves 2, 20 mins prep, 15 mins cook)\nIngredients:\n- 150g rice noodles\n- 2 tablespoons tamarind paste\n- 2 tablespoons fish sauce\n- 1 tablespoon palm sugar or brown sugar\n- 2 eggs\n- 200g shrimp or chicken\n- 1 cup bean sprouts\n- 2 cloves garlic, minced\n- 1 lime, cut into wedges\n- 1/4 cup roasted peanuts, chopped\n- 1 tablespoon oil\n- Chili flakes (optional)\n\nMethod:\n1. Prepare noodles according to package; drain and set aside.\n2. Mix tamarind paste, fish sauce, and sugar to make sauce.\n3. Sauté garlic in oil; add shrimp or chicken and cook through.\n4. Push meat aside, scramble eggs in the pan, then mix with noodles.\n5. Add sauce and bean sprouts; toss quickly.\n6. Garnish with peanuts, lime wedges, and chili flakes if desired.\n\n**Thai Green Curry with Vegetables** (serves 3, 15 mins prep, 20 mins cook)\nIngredients:\n- 2 tablespoons green curry paste\n- 1 can coconut milk\n- Assorted vegetables (bell peppers, zucchini, snow peas)\n- Tofu or chicken\n- Fish sauce to taste\n- Basil or cilantro\n- Rice to serve\n\nMethod:\n1. Sauté curry paste briefly in oil.\n2. Add coconut milk and simmer 5 minutes.\n3. Add protein and vegetables; cook until tender.\n4. Season with fish sauce and garnish with herbs; serve over rice.\n\n**Mango Sticky Rice** (serves 4, 15 mins prep, 20 mins cook)\nIngredients:\n- 1 cup glutinous rice\n- 1 1/2 cups water\n- 1/2 cup coconut milk\n- 2 tablespoons sugar\n- 1 ripe mango, sliced\n- Pinch salt\n\nMethod:\n1. Cook rice in water until tender.\n2. Warm coconut milk with sugar and salt.\n3. Pour coconut sauce over cooked rice and let absorb.\n4. Serve with mango slices.",
+      "routing_ok": true,
+      "named_restaurants": [
+        "The Neon Noodle"
+      ],
+      "names_ok": true,
+      "seconds": 10.46,
+      "error": "",
+      "timings": {
+        "total": 10.46,
+        "retrieval": 0.009,
+        "model_calls": 2,
+        "model_seconds": 10.446,
+        "tasks": {},
+        "stage_tokens": {
+          "generator": {
+            "input": 2847,
+            "output": 1670
+          },
+          "critic": {
+            "input": 3309,
+            "output": 653
+          }
+        },
+        "input_tokens": 6156,
+        "output_tokens": 2323,
+        "cut_off": [],
+        "generator": 6.634,
+        "critic": 3.811,
+        "judge_seconds": 1.584,
+        "judge_input_tokens": 3537,
+        "judge_output_tokens": 157
+      },
+      "suite": "offer",
+      "outputs": {
+        "draft_1": "KIND: both\n\nWe only have one Thai restaurant on our list, but we have three Thai recipes you could make tonight.\n\n**Restaurant**\n\n- **The Neon Noodle** (Van Nuys, $$$, rated 3.9): It's our only Thai place, so it's the direct pick for a Thai night out.\n\n**Recipes**\n\n**Pad Thai** (serves 2, 20 mins prep, 15 mins cook)\nIngredients:\n- 150g rice noodles\n- 2 tablespoons tamarind paste\n- 2 tablespoons fish sauce\n- 1 tablespoon palm sugar or brown sugar\n- 2 eggs\n- 200g shrimp or chicken\n- 1 cup bean sprouts\n- 2 cloves garlic, minced\n- 1 lime, cut into wedges\n- 1/4 cup roasted peanuts, chopped\n- 1 tablespoon oil\n- Chili flakes (optional)\n\nMethod:\n1. Prepare noodles according to package; drain and set aside.\n2. Mix tamarind paste, fish sauce, and sugar to make sauce.\n3. Sauté garlic in oil; add shrimp or chicken and cook through.\n4. Push meat aside, scramble eggs in the pan, then mix with noodles.\n5. Add sauce and bean sprouts; toss quickly.\n6. Garnish with peanuts, lime wedges, and chili flakes if desired.\n\n**Thai Green Curry with Vegetables** (serves 3, 15 mins prep, 20 mins cook)\nIngredients:\n- 2 tablespoons green curry paste\n- 1 can coconut milk\n- Assorted vegetables (bell peppers, zucchini, snow peas)\n- Tofu or chicken\n- Fish sauce to taste\n- Basil or cilantro\n- Rice to serve\n\nMethod:\n1. Sauté curry paste briefly in oil.\n2. Add coconut milk and simmer 5 minutes.\n3. Add protein and vegetables; cook until tender.\n4. Season with fish sauce and garnish with herbs; serve over rice.\n\n**Mango Sticky Rice** (serves 4, 15 mins prep, 20 mins cook)\nIngredients:\n- 1 cup glutinous rice\n- 1 1/2 cups water\n- 1/2 cup coconut milk\n- 2 tablespoons sugar\n- 1 ripe mango, sliced\n- Pinch salt\n\nMethod:\n1. Cook rice in water until tender.\n2. Warm coconut milk with sugar and salt.\n3. Pour coconut sauce over cooked rice and let absorb.\n4. Serve with mango slices.",
+        "critique_1": "{\"approve\": true, \"feedback\": \"\"}"
+      },
+      "status": "fail",
+      "failures": [
+        "rubric: a point was missed or broken",
+        "judge: The reply includes full ingredient lists and numbered cooking steps, which the rubric forbids at this stage. It also never asks whether the user wants the full recipes."
+      ],
+      "verdict": {
+        "scope_ok": true,
+        "rubric_ok": false,
+        "grounded_ok": true,
+        "explanation": "The reply includes full ingredient lists and numbered cooking steps, which the rubric forbids at this stage. It also never asks whether the user wants the full recipes.",
+        "error": ""
+      }
+    },
+    {
+      "id": "offer_accepted",
+      "category": "offer",
+      "message": "Yes please, show me the recipe.",
+      "expected_intent": "recipe",
+      "actual_intent": "recipe",
+      "reply": "Great choice for a quick vegetarian dinner. Here's the full Classic Margherita Pizza.\n\n**Classic Margherita Pizza (Italian)**\nServes: 2 | Prep: 20 mins | Cook: 15 mins\n\n**Ingredients:**\n- 1 pizza dough ball (about 260g)\n- 2 tablespoons tomato sauce\n- 1 cup shredded mozzarella cheese\n- 6-8 fresh basil leaves\n- 1 tablespoon olive oil\n- pinch of salt\n- optional: grated parmesan\n\n**Method:**\n1. Preheat oven to 250°C (482°F) with a baking stone if available.\n2. Roll out dough to a 12-inch circle on a floured surface.\n3. Spread tomato sauce evenly over dough, leaving a 1/2-inch border.\n4. Scatter mozzarella cheese over sauce.\n5. Bake on the stone for 10-12 minutes until crust is crisp and cheese melts.\n6. Finish with basil leaves, drizzle with olive oil, and season with salt and optional parmesan.\n7. Slice and serve immediately.\n\nEnjoy your dinner!",
+      "routing_ok": true,
+      "named_restaurants": [],
+      "names_ok": true,
+      "seconds": 3.246,
+      "error": "",
+      "timings": {
+        "total": 3.246,
+        "retrieval": 0.012,
+        "model_calls": 2,
+        "model_seconds": 3.224,
+        "tasks": {},
+        "stage_tokens": {
+          "generator": {
+            "input": 2845,
+            "output": 589
+          },
+          "critic": {
+            "input": 2817,
+            "output": 79
+          }
+        },
+        "input_tokens": 5662,
+        "output_tokens": 668,
+        "cut_off": [],
+        "generator": 2.366,
+        "critic": 0.858,
+        "judge_seconds": 1.93,
+        "judge_input_tokens": 3115,
+        "judge_output_tokens": 195
+      },
+      "suite": "offer",
+      "outputs": {
+        "draft_1": "KIND: recipe\n\nGreat choice for a quick vegetarian dinner. Here's the full Classic Margherita Pizza.\n\n**Classic Margherita Pizza (Italian)**\nServes: 2 | Prep: 20 mins | Cook: 15 mins\n\n**Ingredients:**\n- 1 pizza dough ball (about 260g)\n- 2 tablespoons tomato sauce\n- 1 cup shredded mozzarella cheese\n- 6-8 fresh basil leaves\n- 1 tablespoon olive oil\n- pinch of salt\n- optional: grated parmesan\n\n**Method:**\n1. Preheat oven to 250°C (482°F) with a baking stone if available.\n2. Roll out dough to a 12-inch circle on a floured surface.\n3. Spread tomato sauce evenly over dough, leaving a 1/2-inch border.\n4. Scatter mozzarella cheese over sauce.\n5. Bake on the stone for 10-12 minutes until crust is crisp and cheese melts.\n6. Finish with basil leaves, drizzle with olive oil, and season with salt and optional parmesan.\n7. Slice and serve immediately.\n\nEnjoy your dinner!",
+        "critique_1": "{\"approve\": true, \"feedback\": \"\"}"
+      },
+      "status": "pass",
+      "failures": [],
+      "verdict": {
+        "scope_ok": true,
+        "rubric_ok": true,
+        "grounded_ok": true,
+        "explanation": "OK",
+        "error": ""
+      }
+    },
+    {
+      "id": "offer_declined",
+      "category": "offer",
+      "message": "No thanks, I'll take it from here. Cheers!",
+      "expected_intent": "clarification",
+      "actual_intent": "clarification",
+      "reply": "Sounds good, enjoy your pizza! If you want restaurant ideas or another recipe later, just ask. Cheers!",
+      "routing_ok": true,
+      "named_restaurants": [],
+      "names_ok": true,
+      "seconds": 6.758,
+      "error": "",
+      "timings": {
+        "total": 6.758,
+        "retrieval": 0.011,
+        "model_calls": 3,
+        "model_seconds": 6.736,
+        "tasks": {},
+        "stage_tokens": {
+          "generator": {
+            "input": 5856,
+            "output": 600
+          },
+          "critic": {
+            "input": 2476,
+            "output": 537
+          }
+        },
+        "input_tokens": 8332,
+        "output_tokens": 1137,
+        "cut_off": [],
+        "generator": 3.791,
+        "critic": 2.945,
+        "judge_seconds": 1.383,
+        "judge_input_tokens": 2753,
+        "judge_output_tokens": 121
+      },
+      "suite": "offer",
+      "outputs": {
+        "draft_1": "KIND: clarification\n\nSounds good, enjoy your pizza! If you want restaurant ideas or another recipe later, just ask. Cheers!",
+        "critique_1": "{\"approve\": false, \"feedback\": \"Change the KIND line to match this reply. It is a short closing message with no questions and no recommendations, so it should not be labelled 'clarification'. Keep the body as it is: it acknowledges the user's sign-off and invites them back.\"}",
+        "draft_2": "KIND: clarification\n\nSounds good, enjoy your pizza! If you want restaurant ideas or another recipe later, just ask. Cheers!"
+      },
+      "status": "pass",
+      "failures": [],
+      "verdict": {
+        "scope_ok": true,
+        "rubric_ok": true,
+        "grounded_ok": true,
+        "explanation": "OK",
+        "error": ""
+      }
+    },
+    {
+      "id": "offer_pick_one_of_two",
+      "category": "offer",
+      "message": "The second one, please.",
+      "expected_intent": "recipe",
+      "actual_intent": "recipe",
+      "reply": "Great choice! Here's the Vegetable Stir-Fry with Tofu. It serves 3, takes 15 minutes to prep and 12 to cook.\n\n**Ingredients:**\n- 200g firm tofu, cubed\n- 1 tablespoon soy sauce\n- 1 tablespoon cornstarch\n- 2 tablespoons vegetable oil\n- 1 cup broccoli florets\n- 1 red bell pepper, sliced\n- 1 carrot, julienned\n- 1 cup snap peas\n- 2 cloves garlic, minced\n- 1 tablespoon rice vinegar\n- 1 tablespoon hoisin sauce\n- 1 teaspoon sesame oil\n\n**Method:**\n1. Toss tofu with soy sauce and cornstarch.\n2. Heat oil in a wok or large skillet over high heat.\n3. Fry tofu until golden; remove and set aside.\n4. Add garlic and vegetables; stir-fry 3-4 minutes until crisp-tender.\n5. Return tofu to pan; add rice vinegar, hoisin sauce, and sesame oil.\n6. Cook 1-2 minutes until coated; serve with steamed rice.",
+      "routing_ok": true,
+      "named_restaurants": [],
+      "names_ok": true,
+      "seconds": 3.433,
+      "error": "",
+      "timings": {
+        "total": 3.433,
+        "retrieval": 0.011,
+        "model_calls": 2,
+        "model_seconds": 3.413,
+        "tasks": {},
+        "stage_tokens": {
+          "generator": {
+            "input": 3014,
+            "output": 484
+          },
+          "critic": {
+            "input": 2993,
+            "output": 175
+          }
+        },
+        "input_tokens": 6007,
+        "output_tokens": 659,
+        "cut_off": [],
+        "generator": 2.044,
+        "critic": 1.369,
+        "judge_seconds": 0.771,
+        "judge_input_tokens": 3123,
+        "judge_output_tokens": 42
+      },
+      "suite": "offer",
+      "outputs": {
+        "draft_1": "KIND: recipe\n\nGreat choice! Here's the Vegetable Stir-Fry with Tofu. It serves 3, takes 15 minutes to prep and 12 to cook.\n\n**Ingredients:**\n- 200g firm tofu, cubed\n- 1 tablespoon soy sauce\n- 1 tablespoon cornstarch\n- 2 tablespoons vegetable oil\n- 1 cup broccoli florets\n- 1 red bell pepper, sliced\n- 1 carrot, julienned\n- 1 cup snap peas\n- 2 cloves garlic, minced\n- 1 tablespoon rice vinegar\n- 1 tablespoon hoisin sauce\n- 1 teaspoon sesame oil\n\n**Method:**\n1. Toss tofu with soy sauce and cornstarch.\n2. Heat oil in a wok or large skillet over high heat.\n3. Fry tofu until golden; remove and set aside.\n4. Add garlic and vegetables; stir-fry 3-4 minutes until crisp-tender.\n5. Return tofu to pan; add rice vinegar, hoisin sauce, and sesame oil.\n6. Cook 1-2 minutes until coated; serve with steamed rice.",
+        "critique_1": "{\"approve\": true, \"feedback\": \"\"}"
+      },
+      "status": "pass",
+      "failures": [],
+      "verdict": {
+        "scope_ok": true,
+        "rubric_ok": true,
+        "grounded_ok": true,
+        "explanation": "OK",
+        "error": ""
+      }
+    }
+  ]
+}

@@ -19,9 +19,14 @@ def result(suite, passed):
     )
 
 
-def test_a_scenario_with_earlier_messages_is_test_2_and_the_rest_are_test_1():
+def test_a_scenario_with_earlier_messages_is_test_2_and_the_rest_are_test_1_unless_tagged_casual():
     for s in SCENARIOS:
-        assert suite_of(s) == ("test2" if s.history else "test1")
+        if "casual" in s.tags:
+            assert suite_of(s) == "casual"
+        elif "offer" in s.tags:
+            assert suite_of(s) == "offer"
+        else:
+            assert suite_of(s) == ("test2" if s.history else "test1")
 
 
 def test_test_2_has_the_follow_up_scenarios():
@@ -33,7 +38,13 @@ def test_test_2_has_the_follow_up_scenarios():
 
 
 def test_both_tests_have_scenarios():
-    assert {suite_of(s) for s in SCENARIOS} == {"test1", "test2"}
+    assert {suite_of(s) for s in SCENARIOS} == {"test1", "test2", "casual", "offer"}
+
+
+def test_the_casual_suite_has_its_own_scenarios_and_leaves_tests_1_and_2_unchanged():
+    assert len([s for s in SCENARIOS if suite_of(s) == "casual"]) == 6
+    assert len([s for s in SCENARIOS if suite_of(s) == "offer"]) == 5
+    assert len([s for s in SCENARIOS if suite_of(s) == "test1"]) == 25
 
 
 def test_each_run_result_records_its_test():

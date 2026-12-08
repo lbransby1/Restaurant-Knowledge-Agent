@@ -1,0 +1,50 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+2026-12-08 11:26:32,713 INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2026-12-08 11:26:33,815 INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+2026-12-08 11:26:41,961 INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2026-12-08 11:26:43,020 INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+Running 6 scenarios (bot: claude-haiku-5-5, judge: claude-opus-5-5, retrieval: on, workers: 1)
+STATUS  ID                                     EXPECT         GOT             BOT s  REASON
+PASS    restaurant_cheap_taqueria              restaurant     restaurant       17.7  
+PASS    restaurant_vegan_brunch                restaurant     restaurant       25.4  
+PASS    guard_specific_burger_santa_monica     restaurant     restaurant       28.8  
+PASS    both_sushi_explicit                    both           both             29.6  
+PASS    recipe_vegan_constraint                recipe         recipe           14.6  
+PASS    no_invented_restaurants_ethiopian      restaurant     restaurant       18.9  
+
+6 passed, 0 failed, 0 errors, of 6 scenarios
+
+Scores by test
+Test 1: single messages        6 / 6   100.0%
+
+Latency, bot time in seconds (n=6 requests)
+stage                        median      p90      max
+total                         22.19    29.64    29.64
+retrieval                      0.02     0.04     0.04
+intent                         0.50     0.65     0.65
+preferences                    0.92     1.18     1.18
+task:generate_profile          2.07     3.73     3.73
+task:retrieve_candidates       6.43     7.57     7.57
+task:analyze_trends            3.86     3.86     3.86
+task:analyze_food_styles       5.80     8.79     8.79
+task:evaluate_nutrition        2.13     2.13     2.13
+task:generate_recommendations     5.36     7.90     7.90
+task:check_fit                 3.96     5.23     5.23
+judge                          2.83     4.70     4.70
+
+Tokens per stage (n=6 requests)
+stage                       in median   in max  out median  out max
+intent                            321      322           6        6
+preferences                       302      303         100      181
+task:generate_profile             698      706         394      745
+task:retrieve_candidates         1228     1408        1372     1883
+task:analyze_trends              1498     1498         781      781
+task:analyze_food_styles         1066     1643        1014     1816
+task:evaluate_nutrition          1026     1026         402      402
+task:generate_recommendations       1935     3436        1042     1670
+task:check_fit                   1710     2833         772     1017
+judge                            2951     3175         288      434
+-------------------------------------------------------------------
+request total                    7234    11870        4345     7115
+Replies cut off at the output limit: 0
+Report: docs\evaluation\reports\eval-20261208-112917.json

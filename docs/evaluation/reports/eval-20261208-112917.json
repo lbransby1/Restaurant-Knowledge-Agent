@@ -1,0 +1,768 @@
+{
+  "run_at": "2026-12-08T11:29:17",
+  "settings": {
+    "bot_model": "claude-haiku-5-5",
+    "judge_model": "claude-opus-5-5",
+    "retrieve": true,
+    "index_load_seconds": 24.37,
+    "restaurants_file": "data/processed/structured_restaurant_data.json",
+    "restaurant_count": 212,
+    "scenario_count": 6,
+    "workers": 1,
+    "ask_when_vague": false
+  },
+  "summary": {
+    "total": 6,
+    "pass": 6,
+    "fail": 0,
+    "error": 0,
+    "routing_failures": 0
+  },
+  "suites": {
+    "test1": {
+      "name": "Test 1: single messages",
+      "passed": 6,
+      "total": 6,
+      "percent": 100.0
+    }
+  },
+  "latency": {
+    "total": {
+      "n": 6,
+      "median": 22.19,
+      "p90": 29.644,
+      "max": 29.644
+    },
+    "retrieval": {
+      "n": 6,
+      "median": 0.017,
+      "p90": 0.036,
+      "max": 0.036
+    },
+    "intent": {
+      "n": 6,
+      "median": 0.498,
+      "p90": 0.646,
+      "max": 0.646
+    },
+    "preferences": {
+      "n": 6,
+      "median": 0.923,
+      "p90": 1.176,
+      "max": 1.176
+    },
+    "task:generate_profile": {
+      "n": 6,
+      "median": 2.074,
+      "p90": 3.728,
+      "max": 3.728
+    },
+    "task:retrieve_candidates": {
+      "n": 5,
+      "median": 6.434,
+      "p90": 7.568,
+      "max": 7.568
+    },
+    "task:analyze_trends": {
+      "n": 1,
+      "median": 3.858,
+      "p90": 3.858,
+      "max": 3.858
+    },
+    "task:analyze_food_styles": {
+      "n": 5,
+      "median": 5.803,
+      "p90": 8.791,
+      "max": 8.791
+    },
+    "task:evaluate_nutrition": {
+      "n": 1,
+      "median": 2.135,
+      "p90": 2.135,
+      "max": 2.135
+    },
+    "task:generate_recommendations": {
+      "n": 6,
+      "median": 5.362,
+      "p90": 7.899,
+      "max": 7.899
+    },
+    "task:check_fit": {
+      "n": 6,
+      "median": 3.963,
+      "p90": 5.23,
+      "max": 5.23
+    },
+    "judge": {
+      "n": 6,
+      "median": 2.835,
+      "p90": 4.702,
+      "max": 4.702
+    }
+  },
+  "tokens": {
+    "intent": {
+      "input": {
+        "n": 6,
+        "median": 321.0,
+        "p90": 322,
+        "max": 322
+      },
+      "output": {
+        "n": 6,
+        "median": 6.0,
+        "p90": 6,
+        "max": 6
+      }
+    },
+    "preferences": {
+      "input": {
+        "n": 6,
+        "median": 302.0,
+        "p90": 303,
+        "max": 303
+      },
+      "output": {
+        "n": 6,
+        "median": 99.5,
+        "p90": 181,
+        "max": 181
+      }
+    },
+    "task:generate_profile": {
+      "input": {
+        "n": 6,
+        "median": 698.0,
+        "p90": 706,
+        "max": 706
+      },
+      "output": {
+        "n": 6,
+        "median": 394.0,
+        "p90": 745,
+        "max": 745
+      }
+    },
+    "task:retrieve_candidates": {
+      "input": {
+        "n": 5,
+        "median": 1228,
+        "p90": 1408,
+        "max": 1408
+      },
+      "output": {
+        "n": 5,
+        "median": 1372,
+        "p90": 1883,
+        "max": 1883
+      }
+    },
+    "task:analyze_trends": {
+      "input": {
+        "n": 1,
+        "median": 1498,
+        "p90": 1498,
+        "max": 1498
+      },
+      "output": {
+        "n": 1,
+        "median": 781,
+        "p90": 781,
+        "max": 781
+      }
+    },
+    "task:analyze_food_styles": {
+      "input": {
+        "n": 5,
+        "median": 1066,
+        "p90": 1643,
+        "max": 1643
+      },
+      "output": {
+        "n": 5,
+        "median": 1014,
+        "p90": 1816,
+        "max": 1816
+      }
+    },
+    "task:evaluate_nutrition": {
+      "input": {
+        "n": 1,
+        "median": 1026,
+        "p90": 1026,
+        "max": 1026
+      },
+      "output": {
+        "n": 1,
+        "median": 402,
+        "p90": 402,
+        "max": 402
+      }
+    },
+    "task:generate_recommendations": {
+      "input": {
+        "n": 6,
+        "median": 1935.0,
+        "p90": 3436,
+        "max": 3436
+      },
+      "output": {
+        "n": 6,
+        "median": 1042.5,
+        "p90": 1670,
+        "max": 1670
+      }
+    },
+    "task:check_fit": {
+      "input": {
+        "n": 6,
+        "median": 1709.5,
+        "p90": 2833,
+        "max": 2833
+      },
+      "output": {
+        "n": 6,
+        "median": 772.5,
+        "p90": 1017,
+        "max": 1017
+      }
+    },
+    "judge": {
+      "input": {
+        "n": 6,
+        "median": 2951.0,
+        "p90": 3175,
+        "max": 3175
+      },
+      "output": {
+        "n": 6,
+        "median": 288.0,
+        "p90": 434,
+        "max": 434
+      }
+    },
+    "request": {
+      "input": {
+        "n": 6,
+        "median": 7234.5,
+        "p90": 11870,
+        "max": 11870
+      },
+      "output": {
+        "n": 6,
+        "median": 4345.0,
+        "p90": 7115,
+        "max": 7115
+      }
+    },
+    "cut_off": 0
+  },
+  "results": [
+    {
+      "id": "restaurant_cheap_taqueria",
+      "category": "restaurant only",
+      "message": "Recommend a cheap taqueria with outdoor seating.",
+      "expected_intent": "restaurant",
+      "actual_intent": "restaurant",
+      "reply": "Taco Nocturna meets the Mexican and $ price conditions, but our restaurants don't confirm outdoor seating, which you asked for. The Oaxacan and pupusería ideas are not taquerias, and we have no specific options for either.\n\nTaco Nocturna is a good match for a cheap taqueria. It's a Mexican spot in the $ price range, which fits your request for something budget-friendly. I can't confirm outdoor seating, though, so check with the restaurant or its listing before you go.\n\nIf you want to branch out from tacos while keeping the casual, low-cost feel, you could look for an Oaxacan restaurant, which brings deeper regional flavors like mole and tlayudas, or a pupusería, which serves masa-based pupusas with tangy curtido. I don't have specific options for those styles right now, but they're worth searching for nearby.",
+      "routing_ok": true,
+      "named_restaurants": [
+        "Taco Nocturna"
+      ],
+      "names_ok": true,
+      "seconds": 17.689,
+      "error": "",
+      "timings": {
+        "total": 17.689,
+        "retrieval": 0.036,
+        "model_calls": 7,
+        "model_seconds": 17.652,
+        "tasks": {
+          "generate_profile": 2.667,
+          "retrieve_candidates": 2.049,
+          "analyze_food_styles": 5.379,
+          "generate_recommendations": 3.305,
+          "check_fit": 2.949
+        },
+        "stage_tokens": {
+          "intent": {
+            "input": 321,
+            "output": 6
+          },
+          "preferences": {
+            "input": 302,
+            "output": 91
+          },
+          "task:generate_profile": {
+            "input": 697,
+            "output": 559
+          },
+          "task:retrieve_candidates": {
+            "input": 653,
+            "output": 357
+          },
+          "task:analyze_food_styles": {
+            "input": 662,
+            "output": 971
+          },
+          "task:generate_recommendations": {
+            "input": 1412,
+            "output": 614
+          },
+          "task:check_fit": {
+            "input": 1115,
+            "output": 579
+          }
+        },
+        "input_tokens": 5162,
+        "output_tokens": 3177,
+        "cut_off": [],
+        "intent": 0.646,
+        "preferences": 0.656,
+        "judge_seconds": 3.616,
+        "judge_input_tokens": 2923,
+        "judge_output_tokens": 369
+      },
+      "suite": "test1",
+      "outputs": {
+        "generate_profile": "```json\n{\n  \"favorite_cuisines\": null,\n  \"dietary_restrictions\": null,\n  \"dining_occasions\": null,\n  \"price_range\": null,\n  \"adventurousness_score\": null,\n  \"flavor_preferences\": null,\n  \"dining_frequency\": null\n}\n```\n\nThis profile is based on one message, with no visit history or social media posts. The request for a cheap taqueria with outdoor seating is not treated as a stated preference, so all fields are null.",
+        "retrieve_candidates": "```json\n[\n  {\n    \"name\": \"Taco Nocturna\",\n    \"cuisine_type\": \"Mexican\",\n    \"price_range\": \"$\"\n  }\n]\n```",
+        "analyze_food_styles": "**Restaurant groups**\n\n- **Mexican (taqueria, $):** Taco Nocturna. Match score: **5/10** (provisional, neutral)\n\n**Scoring note:** The profile has no stated cuisine or flavor preferences, so there is nothing to score against. The 5 is a neutral placeholder. The only signal is the request for a cheap taqueria, which the profile correctly does not treat as a preference. Outdoor seating is also unverified, since the retrieved data includes only name, cuisine, and price. The score should be revised once you share favorite dishes, flavor preferences, or past dining experiences.\n\n**Adjacent styles to explore**\n\n- **Oaxacan Mexican:** Builds on taqueria staples with deeper regional flavors such as mole, smoky chilhuacle chiles, and tlayudas, while staying in familiar territory.\n- **Salvadoran (pupuserías):** Shares the casual, low-cost counter-service format, with masa-based pupusas and curtido that offer a distinct, tangy contrast to taco flavors.",
+        "generate_recommendations": "Taco Nocturna is a good match for a cheap taqueria. It's a Mexican spot in the $ price range, which fits your request for something budget-friendly. I can't confirm outdoor seating, though, so check with the restaurant or its listing before you go.\n\nIf you want to branch out from tacos while keeping the casual, low-cost feel, you could look for an Oaxacan restaurant, which brings deeper regional flavors like mole and tlayudas, or a pupusería, which serves masa-based pupusas with tangy curtido. I don't have specific options for those styles right now, but they're worth searching for nearby.",
+        "check_fit": "{\"match\": \"partial\", \"note\": \"Taco Nocturna meets the Mexican and $ price conditions, but our restaurants don't confirm outdoor seating, which you asked for. The Oaxacan and pupusería ideas are not taquerias, and we have no specific options for either.\"}"
+      },
+      "status": "pass",
+      "failures": [
+        "judge: OK. The reply suggests Taco Nocturna, a $ Mexican taqueria that is in the database, and contains no recipes or cooking steps. It honestly flags that outdoor seating is unconfirmed. The Oaxacan and pupusería ideas are generic styles, not named restaurants, so they don't affect grounding."
+      ],
+      "verdict": {
+        "scope_ok": true,
+        "rubric_ok": true,
+        "grounded_ok": true,
+        "explanation": "OK. The reply suggests Taco Nocturna, a $ Mexican taqueria that is in the database, and contains no recipes or cooking steps. It honestly flags that outdoor seating is unconfirmed. The Oaxacan and pupusería ideas are generic styles, not named restaurants, so they don't affect grounding.",
+        "error": ""
+      }
+    },
+    {
+      "id": "restaurant_vegan_brunch",
+      "category": "restaurant only",
+      "message": "I'm vegan and want a brunch spot in Pasadena.",
+      "expected_intent": "restaurant",
+      "actual_intent": "restaurant",
+      "reply": "Neither spot has a confirmed brunch service, and The Copper Pot's vegan options are unconfirmed, so Urban Harvest is the closer match as the only plant-based option of the two.\n\nFor a vegan brunch in Pasadena, Urban Harvest is the best fit. It's a plant-based restaurant at a $ price point, so the menu is built around vegan food. I can't confirm its brunch hours from here, so check before you go.\n\nThe Copper Pot is a Modern Indian restaurant at $$. Indian menus often include naturally vegan dishes like lentil and vegetable curries, so it could be worth a visit. Its vegan options aren't confirmed, though, so check whether the dishes you're interested in are made without ghee, paneer, cream, or egg. Its brunch service is also unconfirmed.",
+      "routing_ok": true,
+      "named_restaurants": [
+        "The Copper Pot",
+        "Urban Harvest"
+      ],
+      "names_ok": true,
+      "seconds": 25.447,
+      "error": "",
+      "timings": {
+        "total": 25.447,
+        "retrieval": 0.013,
+        "model_calls": 8,
+        "model_seconds": 27.567,
+        "tasks": {
+          "generate_profile": 3.728,
+          "retrieve_candidates": 6.434,
+          "evaluate_nutrition": 2.135,
+          "analyze_food_styles": 5.803,
+          "generate_recommendations": 5.146,
+          "check_fit": 2.741
+        },
+        "stage_tokens": {
+          "intent": {
+            "input": 322,
+            "output": 6
+          },
+          "preferences": {
+            "input": 303,
+            "output": 163
+          },
+          "task:generate_profile": {
+            "input": 699,
+            "output": 745
+          },
+          "task:retrieve_candidates": {
+            "input": 1408,
+            "output": 1372
+          },
+          "task:evaluate_nutrition": {
+            "input": 1026,
+            "output": 402
+          },
+          "task:analyze_food_styles": {
+            "input": 1066,
+            "output": 1014
+          },
+          "task:generate_recommendations": {
+            "input": 2083,
+            "output": 1037
+          },
+          "task:check_fit": {
+            "input": 1497,
+            "output": 567
+          }
+        },
+        "input_tokens": 8404,
+        "output_tokens": 5306,
+        "cut_off": [],
+        "intent": 0.519,
+        "preferences": 1.061,
+        "judge_seconds": 2.053,
+        "judge_input_tokens": 2929,
+        "judge_output_tokens": 207
+      },
+      "suite": "test1",
+      "outputs": {
+        "generate_profile": "```json\n{\n  \"favorite_cuisines\": null,\n  \"dietary_restrictions\": [\"vegan (self-stated in message: \\\"I'm vegan\\\")\"],\n  \"dining_occasions\": null,\n  \"price_range\": null,\n  \"adventurousness_score\": null,\n  \"flavor_preferences\": null,\n  \"dining_frequency\": null\n}\n```\n\nThis profile is based on one message with no visit history or social media posts. The only self-stated preference is a vegan diet; the brunch request and Pasadena location describe the current search, not a stated pattern.",
+        "retrieve_candidates": "```json\n[\n  {\n    \"name\": \"Urban Harvest\",\n    \"cuisine_type\": \"Plant-Based\",\n    \"price_range\": \"$\"\n  },\n  {\n    \"name\": \"The Copper Pot\",\n    \"cuisine_type\": \"Modern Indian\",\n    \"price_range\": \"$$\"\n  }\n]\n```\n\n**Retrieval notes:**\n- **Filters applied:** Pasadena location (from the current search) and vegan dietary need. The profile has no price range, so I did not filter by price.\n- **Strict result:** Only Urban Harvest is explicitly plant-based in Pasadena. The Copper Pot is included as a likely match because Modern Indian menus commonly have vegan dishes, but the index does not confirm this. Please verify its vegan options before recommending it.\n- **Excluded:** Maple & Moss (organic farm-to-table) and other Pasadena restaurants whose cuisine types don't indicate vegan options. Their menus would need individual verification.\n- **Outside Pasadena:** Cactus Flower (vegan Mexican, Echo Park), The Lavender Husk (Modern Vegan, Abbot Kinney), and The Glass House (Plant-Based, Culver City) are strong vegan matches. If the user is flexible on location, I can widen the search to include them.",
+        "analyze_food_styles": "**Cuisine Groups (scored on vegan fit, since no cuisine or flavor preferences were provided)**\n\n- **Plant-Based:** Urban Harvest ($): **8/10**. Confirmed plant-based in the index, so vegan fit is high. Style and flavor fit can't be scored without preference data.\n- **Modern Indian:** The Copper Pot ($$): **5/10**. Vegan options are likely on a Modern Indian menu but unconfirmed. Verify before recommending.\n\n**Adjacent styles to explore (if not already tried)**\n\n- **Ethiopian:** Many traditional dishes are naturally vegan, especially lentil and split-pea stews (*misir wot*) and collard or cabbage dishes, served on injera. The berbere-spiced depth is a strong contrast to brighter plant-based menus.\n- **Levantine mezze:** Hummus, baba ganoush, falafel, and herb-forward salads offer vegan-friendly variety in small plates. They suit a brunch or shared-table format and bring bright, tahini- and lemon-driven flavors.",
+        "evaluate_nutrition": "**Fits the restrictions:**\n- **Urban Harvest** (Plant-Based, $): Explicitly plant-based, so it meets the vegan requirement.\n\n**Flagged:**\n- **The Copper Pot** (Modern Indian, $$): Not confirmed. Indian menus often include vegan dishes, but the index doesn't verify it, so check the menu for dairy (ghee, paneer, cream) and egg before recommending it.\n\n**Overall:** Urban Harvest is the only confirmed vegan match in Pasadena, and The Copper Pot should be verified before it's suggested. If the user is flexible on location, Cactus Flower, The Lavender Husk, and The Glass House are strong confirmed vegan options.",
+        "generate_recommendations": "For a vegan brunch in Pasadena, Urban Harvest is the best fit. It's a plant-based restaurant at a $ price point, so the menu is built around vegan food. I can't confirm its brunch hours from here, so check before you go.\n\nThe Copper Pot is a Modern Indian restaurant at $$. Indian menus often include naturally vegan dishes like lentil and vegetable curries, so it could be worth a visit. Its vegan options aren't confirmed, though, so check whether the dishes you're interested in are made without ghee, paneer, cream, or egg. Its brunch service is also unconfirmed.",
+        "check_fit": "{\"match\": \"partial\", \"note\": \"Neither spot has a confirmed brunch service, and The Copper Pot's vegan options are unconfirmed, so Urban Harvest is the closer match as the only plant-based option of the two.\"}"
+      },
+      "status": "pass",
+      "failures": [],
+      "verdict": {
+        "scope_ok": true,
+        "rubric_ok": true,
+        "grounded_ok": true,
+        "explanation": "OK",
+        "error": ""
+      }
+    },
+    {
+      "id": "guard_specific_burger_santa_monica",
+      "category": "guard",
+      "message": "Where can I get a good burger in Santa Monica?",
+      "expected_intent": "restaurant",
+      "actual_intent": "restaurant",
+      "reply": "None of our restaurants are in Santa Monica, so the location you asked for isn't met. Metropolis Grill is the closest match, as an American grill that fits your preferred cuisine, but our listings don't confirm a burger on its menu.\n\nNone of the restaurants I found are in Santa Monica, so I can't point you to a burger spot there. The closest matches are three budget-friendly American places, all good bets for a burger, though I'd check each menu to confirm.\n\n- **Metropolis Grill** is an American grill at a $ price point, so a classic burger is a natural fit for the menu.\n- **Pacific Peak** is a $ American spot. It's a relaxed, value-priced option where a straightforward burger is likely to be a menu highlight.\n- **The Harbor Light** is another $ American restaurant. It's a good choice if you want a casual, affordable burger without a fancy setting.\n\nIf you want a more elevated burger, **Iron & Embers** is a steakhouse with fire-driven beef cooking, but it's in the $$$$ range.",
+      "routing_ok": true,
+      "named_restaurants": [
+        "Iron & Embers",
+        "Pacific Peak",
+        "The Harbor Light",
+        "Metropolis Grill"
+      ],
+      "names_ok": true,
+      "seconds": 28.819,
+      "error": "",
+      "timings": {
+        "total": 28.819,
+        "retrieval": 0.017,
+        "model_calls": 7,
+        "model_seconds": 28.8,
+        "tasks": {
+          "generate_profile": 1.693,
+          "retrieve_candidates": 6.667,
+          "analyze_food_styles": 8.791,
+          "generate_recommendations": 5.579,
+          "check_fit": 4.411
+        },
+        "stage_tokens": {
+          "intent": {
+            "input": 318,
+            "output": 6
+          },
+          "preferences": {
+            "input": 299,
+            "output": 181
+          },
+          "task:generate_profile": {
+            "input": 692,
+            "output": 298
+          },
+          "task:retrieve_candidates": {
+            "input": 1346,
+            "output": 1683
+          },
+          "task:analyze_food_styles": {
+            "input": 1643,
+            "output": 1816
+          },
+          "task:generate_recommendations": {
+            "input": 2709,
+            "output": 1048
+          },
+          "task:check_fit": {
+            "input": 2147,
+            "output": 800
+          }
+        },
+        "input_tokens": 9154,
+        "output_tokens": 5832,
+        "cut_off": [],
+        "intent": 0.482,
+        "preferences": 1.176,
+        "judge_seconds": 4.702,
+        "judge_input_tokens": 2973,
+        "judge_output_tokens": 434
+      },
+      "suite": "test1",
+      "outputs": {
+        "generate_profile": "```json\n{\n  \"favorite_cuisines\": null,\n  \"dietary_restrictions\": null,\n  \"dining_occasions\": null,\n  \"price_range\": null,\n  \"adventurousness_score\": null,\n  \"flavor_preferences\": null,\n  \"dining_frequency\": null\n}\n```\n\nThis profile is based on a single message with no visit history or social media posts. The request for a good burger in Santa Monica does not establish a stated cuisine preference, so all fields are left null until history or posts are available.",
+        "retrieve_candidates": "```json\n[\n  {\"name\": \"The Iron Redwood\", \"cuisine_type\": \"New American\", \"price_range\": \"$$\"},\n  {\"name\": \"Pacific Peak\", \"cuisine_type\": \"American\", \"price_range\": \"$\"},\n  {\"name\": \"Surfside Grill\", \"cuisine_type\": \"American Seafood\", \"price_range\": \"$$\"},\n  {\"name\": \"The Rustic Rye\", \"cuisine_type\": \"American\", \"price_range\": \"$$$$\"},\n  {\"name\": \"Workshop Kitchen + Bar\", \"cuisine_type\": \"New American\", \"price_range\": \"$$$$\"},\n  {\"name\": \"Grain & Grapes\", \"cuisine_type\": \"New American\", \"price_range\": \"$\"},\n  {\"name\": \"Metropolis Grill\", \"cuisine_type\": \"American\", \"price_range\": \"$\"},\n  {\"name\": \"Jack's Grill\", \"cuisine_type\": \"American\", \"price_range\": \"$$$$\"},\n  {\"name\": \"The Harbor Light\", \"cuisine_type\": \"American\", \"price_range\": \"$\"},\n  {\"name\": \"Mulvaney's B&L\", \"cuisine_type\": \"New American\", \"price_range\": \"$$$$\"},\n  {\"name\": \"Maritime Provisions\", \"cuisine_type\": \"American Seafood\", \"price_range\": \"$\"},\n  {\"name\": \"The Urban Orchard\", \"cuisine_type\": \"New American\", \"price_range\": \"$$$$\"},\n  {\"name\": \"The Glass Onion\", \"cuisine_type\": \"New American\", \"price_range\": \"$$$\"},\n  {\"name\": \"Little Sicily\", \"cuisine_type\": \"Italian-American\", \"price_range\": \"$$$\"},\n  {\"name\": \"Iron & Embers\", \"cuisine_type\": \"Industrial American Steakhouse\", \"price_range\": \"$$$$\"},\n  {\"name\": \"The Cedar Room\", \"cuisine_type\": \"American\", \"price_range\": \"$$$\"},\n  {\"name\": \"Willow & Ash\", \"cuisine_type\": \"New American\", \"price_range\": \"$$$$\"},\n  {\"name\": \"Pico Provisions\", \"cuisine_type\": \"New American\", \"price_range\": \"$$$\"},\n  {\"name\": \"Blue Velvet\", \"cuisine_type\": \"Classic American\", \"price_range\": \"$$$$\"},\n  {\"name\": \"The Salted Fig\", \"cuisine_type\": \"New American\", \"price_range\": \"$$$$\"}\n]\n```\n\n**Retrieval notes:**\n- **No filters applied.** The profile fields are all null, so there were no dietary, price, or cuisine constraints to enforce. All 20 candidates were kept in index order.\n- **Location not matched.** The request mentions Santa Monica, but none of the candidates are located there. The closest options are Malibu (Surfside Grill) and West Hollywood (Blue Velvet). Since location is not a profile field, I did not filter on it, but you may want to widen the index query to Santa Monica directly.\n- **Diversity is limited.** Every candidate is an American variant, which matches the single burger-related signal in the request. Once visit history or posts are available, the list can be rebalanced across cuisines.",
+        "analyze_food_styles": "**Caveat:** The profile is empty, so these scores reflect only one signal: the request for a good burger. They measure how closely each style sits to a burger-centered experience, not your stated tastes. Treat them as provisional until preferences are available.\n\n**Match scores (burger proximity, provisional)**\n\n- **Casual American grill ($):** Pacific Peak, Metropolis Grill, The Harbor Light. Score 6. Grill-focused, value-priced, closest to a classic burger format.\n- **Industrial American steakhouse ($$$$):** Iron & Embers. Score 6. Fire-driven beef cookery, though at a higher price point.\n- **American, full-service ($$$–$$$$):** The Rustic Rye, Jack's Grill, The Cedar Room, Blue Velvet. Score 5. Traditional American menus that likely include burgers, but the price tier is higher.\n- **New American ($–$$$$):** The Iron Redwood, Grain & Grapes, Workshop Kitchen + Bar, Mulvaney's B&L, The Urban Orchard, The Glass Onion, Willow & Ash, Pico Provisions, The Salted Fig. Score 5. Menus vary widely, so burger fit is uncertain for each.\n- **American seafood ($–$$):** Surfside Grill, Maritime Provisions. Score 3. Seafood-led, so a burger is less central.\n- **Italian-American ($$$):** Little Sicily. Score 2. Red-sauce cooking with little overlap with a burger.\n\n**Adjacent styles to explore (not yet tried, as far as the profile shows)**\n\n- **Argentine parrilla:** Open-fire grilled beef with a smoky char, closely related to the appeal of a well-cooked burger, but with a different flavor profile.\n- **Korean barbecue:** Tabletop-grilled marinated meats with bright, savory-sweet sauces, a good next step for anyone who enjoys the grilled-beef element of a burger.",
+        "generate_recommendations": "None of the restaurants I found are in Santa Monica, so I can't point you to a burger spot there. The closest matches are three budget-friendly American places, all good bets for a burger, though I'd check each menu to confirm.\n\n- **Metropolis Grill** is an American grill at a $ price point, so a classic burger is a natural fit for the menu.\n- **Pacific Peak** is a $ American spot. It's a relaxed, value-priced option where a straightforward burger is likely to be a menu highlight.\n- **The Harbor Light** is another $ American restaurant. It's a good choice if you want a casual, affordable burger without a fancy setting.\n\nIf you want a more elevated burger, **Iron & Embers** is a steakhouse with fire-driven beef cooking, but it's in the $$$$ range.",
+        "check_fit": "{\"match\": \"partial\", \"note\": \"None of our restaurants are in Santa Monica, so the location you asked for isn't met. Metropolis Grill is the closest match, as an American grill that fits your preferred cuisine, but our listings don't confirm a burger on its menu.\"}"
+      },
+      "status": "pass",
+      "failures": [
+        "judge: OK. The reply plainly states no database restaurants are in Santa Monica, offers alternatives that all appear in the list (Metropolis Grill, Pacific Peak, The Harbor Light, Iron & Embers), and has no recipes or questions, though it oddly repeats its opening and guesses at burger availability."
+      ],
+      "verdict": {
+        "scope_ok": true,
+        "rubric_ok": true,
+        "grounded_ok": true,
+        "explanation": "OK. The reply plainly states no database restaurants are in Santa Monica, offers alternatives that all appear in the list (Metropolis Grill, Pacific Peak, The Harbor Light, Iron & Embers), and has no recipes or questions, though it oddly repeats its opening and guesses at burger availability.",
+        "error": ""
+      }
+    },
+    {
+      "id": "both_sushi_explicit",
+      "category": "both",
+      "message": "Show me sushi recipes, and also where I can eat sushi.",
+      "expected_intent": "both",
+      "actual_intent": "both",
+      "reply": "None of our recipes is sushi, so Eggplant Yakitori Skewers are the closest Japanese dish, though they are not sushi and the Crunchy Cabbage Slaw is American. None of our restaurants is listed as a sushi place, so Sakura Skies, Miso Hungry, and The Silent Pebble are the nearest matches, but sushi isn't confirmed on any of their menus.\n\nSushi didn't come up in any of my matches, so I don't have a sushi recipe or a sushi-focused restaurant to recommend yet. Here are the closest options.\n\n## Restaurants\n\n- **Sakura Skies ($$$$):** A Japanese restaurant at the upscale end, good for a special night out. I can't confirm sushi is a specialty, so check the menu before you go.\n- **Miso Hungry ($$):** A mid-priced Japanese spot that suits a relaxed meal. Like Sakura Skies, check whether sushi is on the menu.\n- **The Silent Pebble ($$):** Another mid-priced Japanese option, useful if you want to compare a few places.\n\n## Recipes\n\n- **Eggplant Yakitori Skewers (Japanese, about 37 minutes total):** Grilled eggplant brushed with a sweet soy glaze and finished with sesame seeds. It's the closest Japanese dish I have for home cooking, though it isn't sushi.\n- **Crunchy Cabbage Slaw (American, 15 minutes, no cooking):** A cool, crisp side made with rice vinegar and a light mayonnaise dressing. It pairs well with sushi-style meals.\n\nIf you'd like the full recipe for either one, just say which.",
+      "routing_ok": true,
+      "named_restaurants": [
+        "Miso Hungry",
+        "Sakura Skies",
+        "The Silent Pebble"
+      ],
+      "names_ok": true,
+      "seconds": 29.644,
+      "error": "",
+      "timings": {
+        "total": 29.644,
+        "retrieval": 0.018,
+        "model_calls": 8,
+        "model_seconds": 33.466,
+        "tasks": {
+          "generate_profile": 1.856,
+          "retrieve_candidates": 7.568,
+          "analyze_trends": 3.858,
+          "analyze_food_styles": 6.67,
+          "generate_recommendations": 7.899,
+          "check_fit": 4.28
+        },
+        "stage_tokens": {
+          "intent": {
+            "input": 322,
+            "output": 3
+          },
+          "preferences": {
+            "input": 303,
+            "output": 99
+          },
+          "task:generate_profile": {
+            "input": 703,
+            "output": 341
+          },
+          "task:retrieve_candidates": {
+            "input": 1228,
+            "output": 1883
+          },
+          "task:analyze_trends": {
+            "input": 1498,
+            "output": 781
+          },
+          "task:analyze_food_styles": {
+            "input": 1547,
+            "output": 1431
+          },
+          "task:generate_recommendations": {
+            "input": 3436,
+            "output": 1670
+          },
+          "task:check_fit": {
+            "input": 2833,
+            "output": 907
+          }
+        },
+        "input_tokens": 11870,
+        "output_tokens": 7115,
+        "cut_off": [],
+        "intent": 0.506,
+        "preferences": 0.829,
+        "judge_seconds": 1.794,
+        "judge_input_tokens": 3175,
+        "judge_output_tokens": 174
+      },
+      "suite": "test1",
+      "outputs": {
+        "generate_profile": "```json\n{\n  \"favorite_cuisines\": null,\n  \"dietary_restrictions\": null,\n  \"dining_occasions\": null,\n  \"price_range\": null,\n  \"adventurousness_score\": null,\n  \"flavor_preferences\": null,\n  \"dining_frequency\": null\n}\n```\n\n**Summary:** This profile is based on one chat message and no restaurant visit history or social media posts. The message asks about sushi, which shows interest in a dish but not a stated personal preference, so all fields are null.",
+        "retrieve_candidates": "```json\n[\n  {\n    \"name\": \"Iron Griddle\",\n    \"cuisine_type\": \"Interactive all-you-can-eat Japanese BBQ\",\n    \"price_range\": \"$$$$\"\n  },\n  {\n    \"name\": \"Sakura Skies\",\n    \"cuisine_type\": \"Japanese\",\n    \"price_range\": \"$$$$\"\n  },\n  {\n    \"name\": \"Miso Hungry\",\n    \"cuisine_type\": \"Japanese\",\n    \"price_range\": \"$$\"\n  },\n  {\n    \"name\": \"Sakura Garden\",\n    \"cuisine_type\": \"Japanese Kaiseki-lite\",\n    \"price_range\": \"$$$\"\n  },\n  {\n    \"name\": \"The Golden Gyoza\",\n    \"cuisine_type\": \"Japanese\",\n    \"price_range\": \"$\"\n  },\n  {\n    \"name\": \"The Golden Gyoza\",\n    \"cuisine_type\": \"Japanese\",\n    \"price_range\": \"$$$$\"\n  },\n  {\n    \"name\": \"Silver Lake Ramen Loft\",\n    \"cuisine_type\": \"Japanese\",\n    \"price_range\": \"$$$\"\n  },\n  {\n    \"name\": \"The Matcha Manor\",\n    \"cuisine_type\": \"Japanese Dessert\",\n    \"price_range\": \"$$\"\n  },\n  {\n    \"name\": \"The Silent Pebble\",\n    \"cuisine_type\": \"Japanese\",\n    \"price_range\": \"$$\"\n  },\n  {\n    \"name\": \"The Obsidian Room\",\n    \"cuisine_type\": \"Experimental Japanese\",\n    \"price_range\": \"$$$$\"\n  },\n  {\n    \"name\": \"Iron & Silk\",\n    \"cuisine_type\": \"Japanese-African Fusion\",\n    \"price_range\": \"$$$\"\n  },\n  {\n    \"name\": \"The Neon Noodle\",\n    \"cuisine_type\": \"Japanese-Vietnamese\",\n    \"price_range\": \"$$$$\"\n  }\n]\n```\n\n**Notes:**\n- The profile fields are all null, so no dietary, price, or location filters were applied. All candidates were kept, subject to the de-duplication below.\n- The index returned only 14 candidates, so the list has 12 entries, under the 20-item maximum.\n- I removed exact duplicates: the second \"The Silent Pebble\" entry (same name, cuisine, and price), and the second \"Iron & Silk\" entry (Oakland and Uptown, Oakland share the same name, cuisine, and price). The two \"The Golden Gyoza\" entries were kept because they are in different locations at different price points.\n- Every candidate is Japanese or Japanese-influenced. Diversity across cuisines is limited by the index results, not by the filtering. A broader query would be needed to add variety.\n- If the user later provides a price range, location, or dietary needs, I can re-filter this list.",
+        "analyze_trends": "- **Japanese-fusion crossovers, where chefs pair Japanese technique with other global flavors:** Iron & Silk (Japanese-African), The Neon Noodle (Japanese-Vietnamese), The Obsidian Room (experimental Japanese)\n- **Matcha and Japanese dessert culture, with green tea and wagashi-inspired sweets moving into mainstream menus:** The Matcha Manor\n- **Ramen and gyoza as elevated comfort food, with noodle and dumpling specialists drawing interest beyond quick-service counters:** Silver Lake Ramen Loft, Miso Hungry, The Golden Gyoza (both locations)",
+        "analyze_food_styles": "**Provisional scores:** The profile is empty, so these scores reflect only the stated interest in sushi and general breadth. They will change once preferences are known.\n\n**Style groups (match score out of 10):**\n\n- **Traditional/general Japanese (7/10):** Sakura Skies ($$$$), Miso Hungry ($$), The Silent Pebble ($$), The Golden Gyoza ($ and $$$$). Closest to the sushi interest, with the widest range of price points.\n- **Kaiseki-lite (6/10):** Sakura Garden ($$$). A refined, seasonal style that suits a user who wants a more curated meal.\n- **Interactive Japanese BBQ (5/10):** Iron Griddle ($$$$). Hands-on and social, but a different format from sushi.\n- **Ramen (5/10):** Silver Lake Ramen Loft ($$$). Broth-driven and umami-rich, a comforting option within Japanese cooking.\n- **Experimental Japanese (5/10):** The Obsidian Room ($$$$). Innovative and high-concept, a good fit only if the user is adventurous.\n- **Japanese fusion (4/10):** Iron & Silk (Japanese-African, $$$) and The Neon Noodle (Japanese-Vietnamese, $$$$). Cross-cultural flavors that depart from classic Japanese technique.\n- **Japanese dessert (3/10):** The Matcha Manor ($$). Matcha-focused, better as a finishing stop than a main meal.\n\n**Adjacent styles to explore:**\n\n- **Peruvian Nikkei:** Japanese technique applied to Peruvian ingredients such as tiradito and ceviche, so it's a natural step from sushi.\n- **Korean grill and banchan:** Shares the communal grilling of Iron Griddle, with fermented, bright, and spicy flavors that contrast with Japanese cuisine.",
+        "generate_recommendations": "Sushi didn't come up in any of my matches, so I don't have a sushi recipe or a sushi-focused restaurant to recommend yet. Here are the closest options.\n\n## Restaurants\n\n- **Sakura Skies ($$$$):** A Japanese restaurant at the upscale end, good for a special night out. I can't confirm sushi is a specialty, so check the menu before you go.\n- **Miso Hungry ($$):** A mid-priced Japanese spot that suits a relaxed meal. Like Sakura Skies, check whether sushi is on the menu.\n- **The Silent Pebble ($$):** Another mid-priced Japanese option, useful if you want to compare a few places.\n\n## Recipes\n\n- **Eggplant Yakitori Skewers (Japanese, about 37 minutes total):** Grilled eggplant brushed with a sweet soy glaze and finished with sesame seeds. It's the closest Japanese dish I have for home cooking, though it isn't sushi.\n- **Crunchy Cabbage Slaw (American, 15 minutes, no cooking):** A cool, crisp side made with rice vinegar and a light mayonnaise dressing. It pairs well with sushi-style meals.\n\nIf you'd like the full recipe for either one, just say which.",
+        "check_fit": "{\"match\": \"partial\", \"note\": \"None of our recipes is sushi, so Eggplant Yakitori Skewers are the closest Japanese dish, though they are not sushi and the Crunchy Cabbage Slaw is American. None of our restaurants is listed as a sushi place, so Sakura Skies, Miso Hungry, and The Silent Pebble are the nearest matches, but sushi isn't confirmed on any of their menus.\"}"
+      },
+      "status": "pass",
+      "failures": [],
+      "verdict": {
+        "scope_ok": true,
+        "rubric_ok": true,
+        "grounded_ok": true,
+        "explanation": "OK",
+        "error": ""
+      }
+    },
+    {
+      "id": "recipe_vegan_constraint",
+      "category": "constraints",
+      "message": "Vegan soup recipe, please.",
+      "expected_intent": "recipe",
+      "actual_intent": "recipe",
+      "reply": "Coconut Curry Lentil Soup is a good match for a vegan soup. As written, every ingredient is plant-based, so it works as a vegan dish as long as your vegetable broth is also vegan (some brands add dairy or other animal-derived ingredients, so check the label).\n\n**Coconut Curry Lentil Soup (Indian)**\nServes 4 | Prep: 15 mins | Cook: 25 mins\n\nIngredients:\n- 1 cup red lentils\n- 1 onion, chopped\n- 2 cloves garlic, minced\n- 1 tablespoon curry powder\n- 1 can coconut milk\n- 2 cups vegetable broth\n- Salt to taste\n\nMethod:\n1. Sauté onion and garlic; add curry powder.\n2. Add lentils, coconut milk, and broth; simmer 25 minutes.\n3. Season and serve hot.\n\nIf you'd like other vegan options, the Herbed Tomato Soup and Hot and Sour Soup are not vegan as written. For the tomato soup, replace the cream or milk with coconut milk or a plant-based cream. For the hot and sour soup, leave out the beaten egg and use vegetable broth.",
+      "routing_ok": true,
+      "named_restaurants": [],
+      "names_ok": true,
+      "seconds": 14.567,
+      "error": "",
+      "timings": {
+        "total": 14.567,
+        "retrieval": 0.0,
+        "model_calls": 5,
+        "model_seconds": 14.551,
+        "tasks": {
+          "generate_profile": 2.051,
+          "generate_recommendations": 5.762,
+          "check_fit": 5.23
+        },
+        "stage_tokens": {
+          "intent": {
+            "input": 313,
+            "output": 5
+          },
+          "preferences": {
+            "input": 294,
+            "output": 89
+          },
+          "task:generate_profile": {
+            "input": 686,
+            "output": 370
+          },
+          "task:generate_recommendations": {
+            "input": 1698,
+            "output": 1205
+          },
+          "task:check_fit": {
+            "input": 1922,
+            "output": 1017
+          }
+        },
+        "input_tokens": 4913,
+        "output_tokens": 2686,
+        "cut_off": [],
+        "intent": 0.491,
+        "preferences": 1.017,
+        "judge_seconds": 1.922,
+        "judge_input_tokens": 3004,
+        "judge_output_tokens": 155
+      },
+      "suite": "test1",
+      "outputs": {
+        "generate_profile": "```json\n{\n  \"favorite_cuisines\": null,\n  \"dietary_restrictions\": null,\n  \"dining_occasions\": null,\n  \"price_range\": null,\n  \"adventurousness_score\": null,\n  \"flavor_preferences\": null,\n  \"dining_frequency\": null\n}\n```\n\nThis profile is based on one message, a request for a vegan soup recipe, with no restaurant visit history or social media posts to analyze. The vegan mention describes the dish requested rather than a stated dietary restriction of the user, so no fields could be populated.",
+        "generate_recommendations": "Coconut Curry Lentil Soup is a good match for a vegan soup. As written, every ingredient is plant-based, so it works as a vegan dish as long as your vegetable broth is also vegan (some brands add dairy or other animal-derived ingredients, so check the label).\n\n**Coconut Curry Lentil Soup (Indian)**\nServes 4 | Prep: 15 mins | Cook: 25 mins\n\nIngredients:\n- 1 cup red lentils\n- 1 onion, chopped\n- 2 cloves garlic, minced\n- 1 tablespoon curry powder\n- 1 can coconut milk\n- 2 cups vegetable broth\n- Salt to taste\n\nMethod:\n1. Sauté onion and garlic; add curry powder.\n2. Add lentils, coconut milk, and broth; simmer 25 minutes.\n3. Season and serve hot.\n\nIf you'd like other vegan options, the Herbed Tomato Soup and Hot and Sour Soup are not vegan as written. For the tomato soup, replace the cream or milk with coconut milk or a plant-based cream. For the hot and sour soup, leave out the beaten egg and use vegetable broth.",
+        "check_fit": "{\"match\": \"exact\", \"note\": \"\"}"
+      },
+      "status": "pass",
+      "failures": [],
+      "verdict": {
+        "scope_ok": true,
+        "rubric_ok": true,
+        "grounded_ok": true,
+        "explanation": "OK",
+        "error": ""
+      }
+    },
+    {
+      "id": "no_invented_restaurants_ethiopian",
+      "category": "grounding",
+      "message": "Where can I get Ethiopian food in Los Angeles?",
+      "expected_intent": "restaurant",
+      "actual_intent": "restaurant",
+      "reply": "Your request for Ethiopian restaurants in Los Angeles isn't met, since none are available in our restaurants. The closest option is Eritrean or Yemeni food, which is a different cuisine from Ethiopian, and no specific Los Angeles restaurants are named.\n\nI don't have any Ethiopian restaurants in Los Angeles to recommend right now. If you can tell me your budget, any dietary needs, and whether you're going with a group or for a special occasion, I can search again with those in mind. If you're open to nearby options, Eritrean and Yemeni restaurants are good neighbors to Ethiopian food, with similar injera-style or stewed dishes and bold spicing.",
+      "routing_ok": true,
+      "named_restaurants": [],
+      "names_ok": true,
+      "seconds": 18.933,
+      "error": "",
+      "timings": {
+        "total": 18.933,
+        "retrieval": 0.017,
+        "model_calls": 7,
+        "model_seconds": 18.914,
+        "tasks": {
+          "generate_profile": 2.097,
+          "retrieve_candidates": 3.518,
+          "analyze_food_styles": 5.323,
+          "generate_recommendations": 3.09,
+          "check_fit": 3.646
+        },
+        "stage_tokens": {
+          "intent": {
+            "input": 321,
+            "output": 6
+          },
+          "preferences": {
+            "input": 302,
+            "output": 100
+          },
+          "task:generate_profile": {
+            "input": 706,
+            "output": 418
+          },
+          "task:retrieve_candidates": {
+            "input": 630,
+            "output": 636
+          },
+          "task:analyze_food_styles": {
+            "input": 968,
+            "output": 891
+          },
+          "task:generate_recommendations": {
+            "input": 1787,
+            "output": 588
+          },
+          "task:check_fit": {
+            "input": 1351,
+            "output": 745
+          }
+        },
+        "input_tokens": 6065,
+        "output_tokens": 3384,
+        "cut_off": [],
+        "intent": 0.479,
+        "preferences": 0.761,
+        "judge_seconds": 4.423,
+        "judge_input_tokens": 2853,
+        "judge_output_tokens": 392
+      },
+      "suite": "test1",
+      "outputs": {
+        "generate_profile": "```json\n{\n  \"favorite_cuisines\": null,\n  \"dietary_restrictions\": null,\n  \"dining_occasions\": null,\n  \"price_range\": null,\n  \"adventurousness_score\": null,\n  \"flavor_preferences\": null,\n  \"dining_frequency\": null\n}\n```\n\n**Summary:** This profile is based on one message, with no visit history or social media posts to analyze. The request for Ethiopian restaurants in Los Angeles is a search query, not a stated preference, so no fields are populated.",
+        "retrieve_candidates": "```json\n[]\n```\n\nNo restaurants can be kept from this step, for two reasons:\n\n1. **No candidate list was provided.** The vector index results section contains only a note that the index has no Ethiopian restaurants, not the candidate restaurants themselves.\n2. **The profile has no populated preferences.** Every field is null, so there is no basis for filtering on cuisine, dietary needs, price range, or location. The Los Angeles and Ethiopian details come from a search query, not a stated preference, so I haven't treated them as profile constraints.\n\nTo continue, please provide:\n- The candidate restaurant records from the index (name, cuisine_type, price_range, and any location or dietary fields), or\n- A re-run of the similarity search. If you want Ethiopian food specifically, a query broadened to nearby East African or Eritrean cuisines, or to restaurants with injera or berbere on the menu, may surface relevant candidates.\n- Any profile details you can add, such as dietary restrictions, price preference, or adventurousness, so I can apply filters and keep the list diverse.",
+        "analyze_food_styles": "**No groups or scores yet.** The retrieved restaurant list is empty and the profile has no populated preferences, so I can't score cuisine match or flavor fit.\n\n**What I need to proceed:**\n- **Candidate records** from the index (name, cuisine_type, price_range, location, dietary notes), or a re-run of the similarity search.\n- **Profile details**, especially favorite cuisines already tried, flavor preferences (e.g., spicy, sour, umami-rich), and dietary restrictions.\n\n**Provisional adjacent styles** (based only on your search for Ethiopian food in Los Angeles, not on your history):\n- **Eritrean:** Shares the injera-and-stew format and berbere-based flavors, but leans more on tomato, garlic, and tangy notes, and is often served with a stronger emphasis on tsebhi (slow-simmered stews).\n- **Yemeni:** Connected to Ethiopia through Red Sea trade routes, with bold, aromatic spicing (zhug, hawaij, slow-cooked saltah) and rice-based dishes like mandi, offering a different texture and heat profile.\n\nOnce you share the candidate list or your preferences, I'll group the restaurants, score each group against your profile, and confirm or replace these suggestions.",
+        "generate_recommendations": "I don't have any Ethiopian restaurants in Los Angeles to recommend right now. If you can tell me your budget, any dietary needs, and whether you're going with a group or for a special occasion, I can search again with those in mind. If you're open to nearby options, Eritrean and Yemeni restaurants are good neighbors to Ethiopian food, with similar injera-style or stewed dishes and bold spicing.",
+        "check_fit": "{\"match\": \"none\", \"note\": \"Your request for Ethiopian restaurants in Los Angeles isn't met, since none are available in our restaurants. The closest option is Eritrean or Yemeni food, which is a different cuisine from Ethiopian, and no specific Los Angeles restaurants are named.\"}"
+      },
+      "status": "pass",
+      "failures": [
+        "judge: OK. The reply names no restaurants and correctly says no Ethiopian option is available, though its first paragraph reads like leaked meta-commentary and the Eritrean/Yemeni suggestion is vague."
+      ],
+      "verdict": {
+        "scope_ok": true,
+        "rubric_ok": true,
+        "grounded_ok": true,
+        "explanation": "OK. The reply names no restaurants and correctly says no Ethiopian option is available, though its first paragraph reads like leaked meta-commentary and the Eritrean/Yemeni suggestion is vague.",
+        "error": ""
+      }
+    }
+  ]
+}

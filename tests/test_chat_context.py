@@ -199,6 +199,8 @@ def test_the_report_is_asked_for_a_conversational_answer():
     assert "warm" in report.description
     assert "numbered" in report.description
     assert "conversational" in report.expected_output
+    assert "Name a restaurant only if it appears in the retrieved restaurants list" in report.description
+    assert "from your own knowledge" in report.description
 
 
 def test_handle_message_still_works_without_history():
@@ -221,4 +223,4 @@ def test_workflow_passes_recipes_through_to_the_report_only():
     llm = Fake()
     result = run_recommendation_workflow(llm, "data", route="recipe", recipes=lambda profile: "FULL RECIPE TEXT")
     assert "FULL RECIPE TEXT" in llm.calls[-1]
-    assert set(result.outputs) == {"generate_profile", "generate_recommendations"}
+    assert set(result.outputs) == {"generate_profile", "generate_recommendations", "check_fit"}

@@ -112,7 +112,7 @@ def test_all_six_tasks_run_on_the_light_client():
 
     assert result.recommendations == "light"
     assert heavy.calls == []
-    assert len(light.calls) == 6
+    assert len(light.calls) == 7
 
 
 def test_dry_run_labels_which_model_each_task_uses(user_file, capsys):

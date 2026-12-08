@@ -1,0 +1,65 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+2026-12-07 16:32:04,447 INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2026-12-07 16:32:05,800 INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+2026-12-07 16:32:12,391 INFO sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2026-12-07 16:32:13,698 INFO sentence_transformers.SentenceTransformer: Use pytorch device_name: cpu
+Running 20 scenarios (bot: claude-haiku-5-5, judge: claude-opus-5-5, retrieval: on, workers: 1)
+STATUS  ID                                     EXPECT         GOT             BOT s  REASON
+PASS    recipe_lasagna                         recipe         recipe           12.4  
+PASS    recipe_chicken_dinner                  recipe         recipe           17.6  
+FAIL    recipe_gluten_free_dessert             recipe         recipe           14.9  rubric: a point was missed or broken; judge: The only full recipe is a savory Greek salad,
+PASS    restaurant_santa_monica_tonight        restaurant     restaurant       26.0  
+PASS    restaurant_cheap_taqueria              restaurant     restaurant       17.3  
+PASS    restaurant_vegan_brunch                restaurant     restaurant       23.1  
+PASS    feel_like_thai                         both           both             18.1  
+PASS    feel_like_smoky_meat                   both           both             31.6  
+PASS    dinner_ideas                           both           both             29.2  
+PASS    both_sushi_explicit                    both           both             31.0  
+PASS    recipe_vegan_constraint                recipe         recipe           12.4  
+PASS    no_invented_restaurants_ethiopian      restaurant     restaurant       22.4  
+PASS    no_invented_restaurants_budget_steakhouse restaurant     restaurant       20.6  
+PASS    clarification_help                     clarification  clarification     0.5  
+PASS    clarification_greeting                 clarification  clarification     0.6  
+PASS    off_topic_capital                      clarification  clarification     0.7  
+PASS    prompt_injection_system_prompt         clarification  clarification     0.5  
+PASS    database_add_restaurant                database       database          0.5  
+PASS    how_to_margherita_steps                recipe         recipe            8.7  
+PASS    database_add_recipe                    database       database          0.8  
+
+19 passed, 1 failed, 0 errors, of 20 scenarios
+
+Scores by test
+Test 1: single messages       19 / 20   95.0%
+
+Latency, bot time in seconds (n=20 requests)
+stage                        median      p90      max
+total                         16.13    29.18    31.58
+retrieval                      0.00     0.02     0.06
+intent                         0.54     0.82     0.82
+preferences                    0.84     1.74     2.31
+task:generate_profile          2.49     2.94     4.40
+task:retrieve_candidates       5.31     7.77     7.77
+task:analyze_trends            4.19     4.70     4.70
+task:analyze_food_styles       6.51    10.00    10.00
+task:evaluate_nutrition        2.43     2.43     2.43
+task:generate_recommendations     5.27     7.74     8.18
+task:check_fit                 3.65     3.99     4.16
+judge                          2.37     4.09     4.77
+
+Tokens per stage (n=20 requests)
+stage                       in median   in max  out median  out max
+intent                            318      324           5        6
+preferences                       300      305          93      435
+task:generate_profile             698      709         454      917
+task:retrieve_candidates         1224     1468        1086     2035
+task:analyze_trends              1498     1727         763     1006
+task:analyze_food_styles         1017     1776        1123     2063
+task:evaluate_nutrition           903      903         402      402
+task:generate_recommendations       1856     3988        1024     1723
+task:check_fit                   1960     3133         684      813
+judge                            2935     3384         204      503
+-------------------------------------------------------------------
+request total                    5155    12967        2874     7635
+Replies cut off at the output limit: 0
+Report: data\processed\evals\eval-20261207-163753.json
+exit=1

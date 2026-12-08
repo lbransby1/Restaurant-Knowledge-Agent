@@ -22,6 +22,8 @@ class Timeline:
     tokens: list[tuple[str, int, int]] = field(default_factory=list)  # (label, input tokens, output tokens)
     cut_off: list[str] = field(default_factory=list)  # labels of replies that hit the output limit
     retrieval_seconds: float = 0.0
+    # Every agent task's output for this request, keyed by task (see WorkflowResult.outputs).
+    outputs: dict = field(default_factory=dict)
 
     def summary(self, total_seconds: float) -> dict:
         """The timings as a plain dict: the wall-clock total, retrieval, one entry per stage, and each task."""
@@ -56,6 +58,10 @@ def label_for(system_msg: str) -> str:
         return "preferences"
     if "strict QA judge" in system_msg:
         return "judge"
+    if "warm, knowledgeable food expert chatting" in system_msg:  # chat.dialogue.GENERATOR_SYSTEM
+        return "generator"
+    if "editor who checks a draft reply" in system_msg:  # chat.dialogue.CRITIC_SYSTEM
+        return "critic"
     for task in TASKS:
         if agent_system_prompt(AGENTS[task.agent]) == system_msg:
             return f"task:{task.key}"
