@@ -27,6 +27,11 @@ def add_chat_parser(sub) -> None:
         default=DEFAULT_RESTAURANTS,
         help="Restaurant file the Add Restaurant tab writes to",
     )
+    chat.add_argument(
+        "--ask-when-vague",
+        action="store_true",
+        help="Ask clarifying questions when a request is too vague to recommend from, instead of guessing",
+    )
 
 
 def run_chat(args: argparse.Namespace, settings_loader) -> int:
@@ -53,7 +58,7 @@ def run_chat(args: argparse.Namespace, settings_loader) -> int:
     def add_restaurant(name, cuisine, price, location, description):
         return add_restaurant_entry(name, cuisine, price, location, description, llm=llm, path=args.restaurants)
 
-    demo = build_app(llm, recommend, add_restaurant, add_recipe_entry)
+    demo = build_app(llm, recommend, add_restaurant, add_recipe_entry, allow_vague=args.ask_when_vague)
     print(f"Chatbot running at http://127.0.0.1:{args.port} (press Ctrl+C to stop)")
     demo.launch(server_name="127.0.0.1", server_port=args.port)
     return 0

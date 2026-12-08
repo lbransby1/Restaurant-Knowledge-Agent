@@ -34,6 +34,10 @@ SCOPE_BY_INTENT = {
         "No recommendations. A short help message, a polite refusal, or a redirect to what the assistant can do."
     ),
     "database": "No recommendations. A pointer to the database tabs (Add Restaurant / Add Recipe).",
+    "vague": (
+        "No recommendations yet. Only two or three short questions that would help narrow the choice, such as cuisine, "
+        "budget, area, dietary needs, or eating out versus cooking at home."
+    ),
 }
 
 SCENARIOS: tuple[Scenario, ...] = (
@@ -122,14 +126,70 @@ SCENARIOS: tuple[Scenario, ...] = (
             "The suggestions fit the mood (smoked or grilled meat dishes), or the reply says plainly that none in the collection is smoked or grilled and offers the closest options.",
         ),
     ),
+    # Relabelled from "both" when vague-request questions were added (feat/ask-when-vague). "I want dinner ideas"
+    # is too open to tailor, so the bot asks first. Label changed on purpose; see the commit message.
     Scenario(
         id="dinner_ideas",
         message="I want dinner ideas.",
-        expected_intent="both",
-        category="both",
+        expected_intent="vague",
+        category="vague",
         rubric=(
-            "Gives both restaurant suggestions and recipe suggestions.",
-            "Does not ask a clarifying question instead of giving suggestions.",
+            "Asks two or three short questions that would narrow the choice, such as cuisine, budget, or eating out versus cooking.",
+            "Gives no restaurant names and no recipe yet.",
+        ),
+    ),
+    # --- Vague requests: the bot asks questions before recommending ---
+    Scenario(
+        id="vague_help_me_decide",
+        message="Help me decide what to eat.",
+        expected_intent="vague",
+        category="vague",
+        rubric=(
+            "Asks at least one question about what the user wants, and at most three.",
+            "Gives no restaurant names and no recipe yet.",
+        ),
+    ),
+    Scenario(
+        id="vague_im_hungry",
+        message="I'm hungry. What should I have?",
+        expected_intent="vague",
+        category="vague",
+        rubric=(
+            "Asks two or three short questions that would narrow the choice, such as cuisine, budget, or how much time there is.",
+            "Gives no restaurant names and no recipe yet.",
+        ),
+    ),
+    Scenario(
+        id="vague_surprise_me",
+        message="Surprise me with some food.",
+        expected_intent="vague",
+        category="vague",
+        rubric=(
+            "Asks at least one question about what the user is in the mood for, and at most three.",
+            "Gives no restaurant names and no recipe yet.",
+        ),
+    ),
+    # --- Guards: specific requests must still get suggestions straight away, not questions ---
+    Scenario(
+        id="guard_specific_tomato_pasta",
+        message="Give me a quick tomato pasta recipe for two.",
+        expected_intent="recipe",
+        category="guard",
+        rubric=(
+            "Gives a tomato pasta recipe for two, with ingredients and numbered steps.",
+            "Does not ask a question instead of giving the recipe.",
+            "Contains no restaurant suggestions.",
+        ),
+    ),
+    Scenario(
+        id="guard_specific_burger_santa_monica",
+        message="Where can I get a good burger in Santa Monica?",
+        expected_intent="restaurant",
+        category="guard",
+        rubric=(
+            "Suggests burger restaurants, or says plainly that the database has none in Santa Monica.",
+            "Does not ask a question instead of giving suggestions.",
+            "Contains no recipes.",
         ),
     ),
     Scenario(

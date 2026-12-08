@@ -9,7 +9,7 @@ from typing import Any, Callable, Dict, Iterable, Optional, Sequence, Tuple
 
 from ..agents import route_for_intent, run_recommendation_workflow
 from ..llm import ChatLLM
-from .intent import classify_intent
+from .intent import ASK_LABEL, classify_intent
 from .preferences import extract_preferences
 
 logger = logging.getLogger(__name__)
@@ -35,6 +35,13 @@ DATABASE_REPLY = """To change the database, use the tabs above:
 - **Add Recipe**: not supported yet.
 
 Is there anything else I can help you with?"""
+
+ASK_PROMPT = """You help someone choose food: restaurants and recipes. Their request is too vague to recommend from.
+
+Ask one, two or three short, specific questions that would let you tailor the suggestions. Never ask more than three
+questions in total. Put each question on its own line, with no numbering that splits a question into parts. Good topics
+are cuisine, budget, area, dietary needs, how much time there is, and eating out versus cooking at home. Do not
+suggest any restaurant or recipe yet. Keep the whole reply under 60 words, and reply with the questions only."""
 
 ERROR_REPLY = "Sorry, I couldn't process that request. Check that ANTHROPIC_API_KEY is set, then try again. ({error})"
 
@@ -85,15 +92,22 @@ def answer_message(
     llm: ChatLLM,
     recommend: Recommender,
     history: Optional[Iterable[Any]] = None,
+    allow_vague: bool = False,
 ) -> Answer:
-    """Answer one chat message and report the intent that was chosen. Errors come back as a readable reply."""
+    """Answer one chat message and report the intent that was chosen. Errors come back as a readable reply.
+
+    With ``allow_vague`` (the ``--ask-when-vague`` flag), a request too open to recommend from gets questions first,
+    and no restaurants or recipes are searched for it.
+    """
     history_text = format_history(history)
     try:
-        intent = classify_intent(message, llm, history_text)
+        intent = classify_intent(message, llm, history_text, allow_vague=allow_vague)
         if intent == "clarification":
             return Answer(intent, CLARIFICATION_REPLY)
         if intent == "database":
             return Answer(intent, DATABASE_REPLY)
+        if intent == ASK_LABEL:
+            return Answer(intent, ask_questions(message, llm, history_text))
         preferences = extract_preferences(message, llm)
         return Answer(intent, recommend(message, preferences, intent, history_text))
     except Exception as exc:  # the chat window should show the problem, not crash
@@ -101,9 +115,21 @@ def answer_message(
         return Answer("error", ERROR_REPLY.format(error=exc))
 
 
-def handle_message(message: str, llm: ChatLLM, recommend: Recommender, history: Optional[Iterable[Any]] = None) -> str:
+def ask_questions(message: str, llm: ChatLLM, history: str = "") -> str:
+    """The clarifying questions for a vague request. One model call, no restaurant or recipe search."""
+    user_message = message if not history else f"Conversation so far:\n{history}\n\nLatest message: {message}"
+    return llm.chat(ASK_PROMPT, user_message).strip()
+
+
+def handle_message(
+    message: str,
+    llm: ChatLLM,
+    recommend: Recommender,
+    history: Optional[Iterable[Any]] = None,
+    allow_vague: bool = False,
+) -> str:
     """Answer one chat message. Errors come back as a readable reply, not an exception."""
-    return answer_message(message, llm, recommend, history).reply
+    return answer_message(message, llm, recommend, history, allow_vague=allow_vague).reply
 
 
 def last_assistant_reply(history: str) -> str:

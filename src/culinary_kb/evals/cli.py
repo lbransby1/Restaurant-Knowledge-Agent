@@ -23,6 +23,7 @@ def add_eval_parser(sub) -> None:
     ev.add_argument("--workers", type=int, default=1, help="Scenarios to run at the same time. Keep at 1 for accurate latency.")
     ev.add_argument("--out", default="data/processed/evals", help="Folder for the JSON report")
     ev.add_argument("--steps", action="store_true", help="Print every agent's output for each scenario, to find where an agent goes wrong")
+    ev.add_argument("--ask-when-vague", action="store_true", help="Run the bot with clarifying questions on (chat --ask-when-vague)")
 
 
 def run_eval_command(args: argparse.Namespace, settings_loader) -> int:
@@ -96,7 +97,7 @@ def run_eval_command(args: argparse.Namespace, settings_loader) -> int:
     )
     if args.workers > 1:
         print("Note: with more than one worker, scenarios slow each other down, so the latency numbers are inflated.")
-    results = run_scenarios(scenarios, make_bot, judge_llm, names, workers=args.workers)
+    results = run_scenarios(scenarios, make_bot, judge_llm, names, workers=args.workers, allow_vague=args.ask_when_vague)
 
     if args.steps:
         print(format_steps(results))
@@ -117,6 +118,7 @@ def run_eval_command(args: argparse.Namespace, settings_loader) -> int:
         "restaurant_count": len(names),
         "scenario_count": len(scenarios),
         "workers": args.workers,
+        "ask_when_vague": args.ask_when_vague,
     }
     path = write_report(results, args.out, settings_used)
     print(f"Report: {path}")

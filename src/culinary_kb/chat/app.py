@@ -26,12 +26,21 @@ Recommendations take about a minute, because the agents run one step after anoth
 """
 
 
-def build_app(llm: ChatLLM, recommend: Callable, add_restaurant: Callable, add_recipe: Callable):
-    """Build the Gradio interface. ``recommend`` and the add functions are passed in, so tests can replace them."""
+def build_app(
+    llm: ChatLLM,
+    recommend: Callable,
+    add_restaurant: Callable,
+    add_recipe: Callable,
+    allow_vague: bool = False,
+):
+    """Build the Gradio interface. ``recommend`` and the add functions are passed in, so tests can replace them.
+
+    ``allow_vague`` turns on clarifying questions for requests too open to recommend from (``chat --ask-when-vague``).
+    """
     import gradio as gr
 
     def chat(message: str, history) -> str:
-        return handle_message(message, llm, recommend, history)
+        return handle_message(message, llm, recommend, history, allow_vague=allow_vague)
 
     with gr.Blocks(title="Food Recommendation Chatbot", theme=gr.themes.Soft()) as demo:
         gr.Markdown("# 🍽️ Food Recommendation Chatbot\n\nYour assistant for restaurant and recipe recommendations.")

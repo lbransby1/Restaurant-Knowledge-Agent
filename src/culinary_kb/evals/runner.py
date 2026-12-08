@@ -29,7 +29,7 @@ from .scenarios import SUITE_NAMES, Scenario, suite_of
 from .timing import TimedLLM, Timeline, latency_stats
 
 # Intents whose replies must not name a restaurant. Restaurant and "both" replies may name restaurants.
-NO_RESTAURANT_INTENTS = {"recipe", "clarification", "database"}
+NO_RESTAURANT_INTENTS = {"recipe", "clarification", "database", "vague"}
 MIN_NAME_LENGTH = 5  # shorter names ("Cafe", "Bar") match ordinary words and would give false alarms
 
 Recommend = Callable[[str, dict, str], str]
@@ -111,12 +111,15 @@ def run_scenario(
     bot: BotFactory,
     judge: ChatLLM,
     restaurant_names: Sequence[str],
+    allow_vague: bool = False,
 ) -> ScenarioResult:
     timeline = Timeline()
     bot_llm, recommend = bot(timeline)
 
     started = time.perf_counter()
-    answer: Answer = answer_message(scenario.message, bot_llm, recommend, history=scenario.history)
+    answer: Answer = answer_message(
+        scenario.message, bot_llm, recommend, history=scenario.history, allow_vague=allow_vague
+    )
     total = time.perf_counter() - started
     timings = timeline.summary(total)
 
@@ -160,15 +163,17 @@ def run_scenarios(
     judge: ChatLLM,
     restaurant_names: Sequence[str],
     workers: int = 1,
+    allow_vague: bool = False,
 ) -> list[ScenarioResult]:
     """Run the scenarios, ``workers`` at a time. Results come back in the order given.
 
     Use ``workers=1`` when measuring latency: scenarios running at the same time slow each other down.
+    ``allow_vague`` runs the bot with clarifying questions on (``--ask-when-vague``).
     """
     if workers <= 1:
-        return [run_scenario(s, bot, judge, restaurant_names) for s in scenarios]
+        return [run_scenario(s, bot, judge, restaurant_names, allow_vague) for s in scenarios]
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        futures = [pool.submit(run_scenario, s, bot, judge, restaurant_names) for s in scenarios]
+        futures = [pool.submit(run_scenario, s, bot, judge, restaurant_names, allow_vague) for s in scenarios]
         return [future.result() for future in futures]
 
 
